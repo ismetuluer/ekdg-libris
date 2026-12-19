@@ -40,7 +40,7 @@ import {
 
 function SekmeBasligi({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="display-font" style={{ margin: '0 0 18px', fontSize: 22, fontWeight: 600, color: 'var(--ink-primary)' }}>
+    <h2 className="display-font" style={{ margin: '0 0 20px', fontSize: 24, fontWeight: 500, color: 'var(--ink-primary)' }}>
       {children}
     </h2>
   );
@@ -49,7 +49,7 @@ function SekmeBasligi({ children }: { children: React.ReactNode }) {
 function AyarGrubu({ baslik, children }: { baslik: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 24 }}>
-      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink-muted)', marginBottom: 8 }}>{baslik}</div>
+      <div style={{ fontSize: 12, fontWeight: 400, color: 'var(--ink-muted)', marginBottom: 8 }}>{baslik}</div>
       <div style={{
         background: 'var(--surface-inspector)',
         borderRadius: 'var(--radius-panel)',
@@ -75,8 +75,8 @@ function AyarSatiri({
       gap: 16,
     }}>
       <div>
-        <div style={{ fontSize: 13.5, color: 'var(--ink-primary)', fontWeight: 500 }}>{label}</div>
-        {aciklama && <div style={{ fontSize: 11.5, color: 'var(--ink-muted)', marginTop: 2 }}>{aciklama}</div>}
+        <div style={{ fontSize: 13, color: 'var(--ink-primary)', fontWeight: 500 }}>{label}</div>
+        {aciklama && <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 2 }}>{aciklama}</div>}
       </div>
       <div style={{ flexShrink: 0 }}>{children}</div>
     </div>
@@ -171,7 +171,7 @@ function GenelSekme() {
       <AyarGrubu baslik="Başlangıç ve etkileşim">
         <AyarSatiri
           label="Açılış görünümü"
-          aciklama="Uygulama açıldığında hangi raf düzeniyle başlansın."
+          aciklama="Uygulama açıldığında kullanılacak raf düzeni"
         >
           <select
             value={acilisGorunumu}
@@ -188,7 +188,7 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Varsayılan EPUB okuyucu"
-          aciklama="EPUB kitaplar yerleşik okuyucuda mı yoksa bilgisayarın varsayılan programında mı açılsın."
+          aciklama="EPUB kitapların açılacağı okuyucu tercihi"
         >
           <select
             value={varsayilanOkuyucu}
@@ -202,7 +202,7 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Kitaba çift tıklama"
-          aciklama="Raf, kapak veya tablo satırına çift tıkladığında ne yapılsın."
+          aciklama="Raf, kapak veya tablo satırına çift tıklama eylemi"
         >
           <select
             value={ciftTiklamaEylemi}
@@ -216,7 +216,7 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Sağ inceleme panelini göster"
-          aciklama="Kapatıldığında kitaplık ekranı tüm genişliği kaplar."
+          aciklama="Kapatıldığında kitaplık alanı tüm genişliği kullanır"
           son
         >
           <Toggle aktif={incelemePaneliGoster} onChange={incelemePaneliGosterSec} />
@@ -226,7 +226,7 @@ function GenelSekme() {
       <AyarGrubu baslik="Kitaplık ve raf düzeni">
         <AyarSatiri
           label="Varsayılan sıralama"
-          aciklama="Kitapların raflarda ve kapak duvarında listelenme ölçütü."
+          aciklama="Kitapların raflarda ve kapak duvarında listelenme ölçütü"
         >
           <select
             value={siralamaAnahtar}
@@ -247,14 +247,14 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Çoklu biçimleri birleştir"
-          aciklama="Aynı kitabın EPUB, PDF ve matbu kopyalarını tek kartta gruplar."
+          aciklama="Aynı kitabın EPUB, PDF ve matbu kopyalarını tek kartta gruplar"
         >
           <Toggle aktif={birlesikMod} onChange={birlesikModSec} />
         </AyarSatiri>
 
         <AyarSatiri
           label="Kitap sırtı etiketi"
-          aciklama="Raf görünümlerinde kitap sırtlarında hangi metnin görüneceği."
+          aciklama="Raf görünümlerinde sırt üzerinde gösterilecek metin"
         >
           <select
             value={sirtEtiketModu}
@@ -269,7 +269,7 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Biçim rozeti konumu"
-          aciklama="Kapak kartlarında EPUB, PDF ve Matbu rozetlerinin köşesi."
+          aciklama="Kapak kartlarındaki EPUB, PDF ve Matbu rozet köşesi"
         >
           <select
             value={rozetPozisyonu}
@@ -285,10 +285,10 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Kapak duvarı kart boyutu"
-          aciklama="Alt çubuktaki yakınlaştırma ve Ctrl + fare tekerleği ile de değişir."
+          aciklama="Alt çubuktaki yakınlaştırma ve Ctrl + fare tekerleği ile eşzamanlı"
           son
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <input
               type="range"
               min={96}
@@ -298,7 +298,7 @@ function GenelSekme() {
               onChange={(e) => kartGenislikGuncelle(Number(e.target.value))}
               style={{ accentColor: 'var(--brand-accent)', width: 150 }}
             />
-            <span className="tabular" style={{ fontSize: 12, color: 'var(--ink-muted)', minWidth: 42 }}>
+            <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)', minWidth: 44 }}>
               {kartGenislik} px
             </span>
           </div>
@@ -308,7 +308,7 @@ function GenelSekme() {
       <AyarGrubu baslik="Dosya ve katalog güvenliği">
         <AyarSatiri
           label="Klasörleri canlı izle"
-          aciklama="Kitaplık klasörüne yeni dosya atıldığında otomatik tarama başlatır."
+          aciklama="Kitaplık klasörüne yeni dosya geldiğinde otomatik tarama başlatır"
         >
           <Toggle
             aktif={canliIzleme}
@@ -321,7 +321,7 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Diskten silinen dosyaları katalogdan kaldır"
-          aciklama="Klasörden sildiğin e-kitaplar tarama sırasında katalogdan temizlenir."
+          aciklama="Klasörden silinen e-kitapları tarama sırasında katalogdan temizler"
         >
           <Toggle
             aktif={silinenKaldir}
@@ -334,7 +334,7 @@ function GenelSekme() {
 
         <AyarSatiri
           label="Katalogdan kaldırırken onay iste"
-          aciklama="Sağ tıkla katalogdan kaldırma işleminden önce doğrulama penceresi gösterir."
+          aciklama="Sağ tıkla katalogdan kaldırma işleminden önce doğrulama ister"
           son
         >
           <Toggle aktif={silmeOnayiIste} onChange={silmeOnayiIsteSec} />
@@ -346,7 +346,7 @@ function GenelSekme() {
           label="Başlık benzerlik eşiği"
           aciklama={`Meta veri aramasında minimum başlık skoru: ${benzerlik.toFixed(2)}`}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <input
               type="range"
               min={0.1}
@@ -360,7 +360,7 @@ function GenelSekme() {
               }}
               style={{ accentColor: 'var(--brand-accent)', width: 150 }}
             />
-            <span className="tabular" style={{ fontSize: 12, color: 'var(--ink-muted)', minWidth: 34 }}>
+            <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)', minWidth: 36 }}>
               {benzerlik.toFixed(2)}
             </span>
           </div>
@@ -371,7 +371,7 @@ function GenelSekme() {
           aciklama={`Yazar ve başlık kelime örtüşme alt sınırı: ${kelimeOrani.toFixed(2)}`}
           son
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <input
               type="range"
               min={0.2}
@@ -385,7 +385,7 @@ function GenelSekme() {
               }}
               style={{ accentColor: 'var(--brand-accent)', width: 150 }}
             />
-            <span className="tabular" style={{ fontSize: 12, color: 'var(--ink-muted)', minWidth: 34 }}>
+            <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)', minWidth: 36 }}>
               {kelimeOrani.toFixed(2)}
             </span>
           </div>
@@ -394,14 +394,14 @@ function GenelSekme() {
 
       <AyarGrubu baslik="Hareket ve güncellemeler">
         <AyarSatiri
-          label="Yaylı mikro animasyonlar"
-          aciklama="Kayan mercekler, optik kenar parlaklığı, sayaçlar ve kaydetme bildirimleri."
+          label="Arayüz geçişleri"
+          aciklama="Kayan mercekler, sayaçlar ve açılır menü geçişleri"
         >
           <Toggle aktif={animasyonlarAktif} onChange={animasyonlarAktifSec} />
         </AyarSatiri>
         <AyarSatiri
           label="Başlangıçta güncellemeleri otomatik denetle"
-          aciklama="Yeni sürüm çıktığında üst çubukta tek tıkla güncelleme düğmesi görünür."
+          aciklama="Yeni sürüm çıktığında üst çubukta güncelleme düğmesini gösterir"
           son
         >
           <Toggle
@@ -1384,26 +1384,27 @@ function HakkindaSekme() {
         <div style={{ fontSize: 13, color: 'var(--ink-muted)', marginBottom: 10 }}>
           Kişisel e-kitap kitaplığı ve modüler okuma platformu
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20 }}>
           <span
-            className="tabular"
+            className="catalog-mono"
             style={{
-              padding: '3px 10px', borderRadius: 99, fontSize: 11.5, fontWeight: 600,
+              padding: '2px 8px', borderRadius: 'var(--radius-chip)', fontSize: 12, fontWeight: 500,
               background: 'var(--surface-elevated)', color: 'var(--ink-secondary)',
               border: '1px solid var(--line-subtle)',
             }}
           >
-            Sürüm {appInfo?.surum ?? '1.0.0'}
+            v{appInfo?.surum ?? '1.0.0'}
           </span>
           {appInfo?.portable && (
             <span
+              className="catalog-mono"
               style={{
-                padding: '3px 10px', borderRadius: 99, fontSize: 11.5, fontWeight: 600,
-                background: 'var(--surface-active)', color: 'var(--brand-accent)',
-                border: '1px solid var(--brand-accent)',
+                padding: '2px 8px', borderRadius: 'var(--radius-chip)', fontSize: 12, fontWeight: 500,
+                background: 'var(--surface-elevated)', color: 'var(--brand-accent)',
+                border: '1px solid var(--line-strong)',
               }}
             >
-              Taşınabilir mod
+              Taşınabilir
             </span>
           )}
         </div>
@@ -1413,61 +1414,62 @@ function HakkindaSekme() {
             type="button"
             disabled={kontrolEdiliyor}
             onClick={guncellemeDenetle}
+            className="ekdg-control"
             style={{
-              padding: '7px 15px', fontSize: 12.5, fontWeight: 500,
+              height: 32, padding: '0 16px', fontSize: 13, fontWeight: 500,
               background: 'var(--brand-accent)', color: 'var(--brand-accent-ink)',
               border: 'none', borderRadius: 'var(--radius-control)',
               cursor: kontrolEdiliyor ? 'wait' : 'pointer',
             }}
           >
-            {kontrolEdiliyor ? 'Denetleniyor…' : 'Güncellemeleri denetle'}
+            {kontrolEdiliyor ? 'Denetleniyor' : 'Güncellemeleri denetle'}
           </button>
 
           <button
             type="button"
             onClick={() => openUrl('https://github.com/ismetuluer/ekdg-libris').catch(() => {})}
-            className="lg-specular"
+            className="ekdg-control"
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: 5,
-              padding: '7px 14px', fontSize: 12.5,
-              background: 'transparent', color: 'var(--ink-secondary)',
-              border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-control)', cursor: 'pointer',
+              height: 32, display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '0 12px', fontSize: 13, fontWeight: 500,
+              background: 'var(--surface-elevated)', color: 'var(--ink-primary)',
+              border: '1px solid var(--line-subtle)', borderRadius: 'var(--radius-control)', cursor: 'pointer',
             }}
           >
-            GitHub <ExternalLink size={12} />
+            GitHub <ExternalLink size={16} strokeWidth={1.5} color="var(--ink-muted)" />
           </button>
         </div>
 
         {guncelleme && (
-          <div style={{ marginTop: 14, width: '100%', fontSize: 12.5, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
+          <div style={{ marginTop: 16, width: '100%', fontSize: 13, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
             {!guncelleme.has_update ? (
               <span style={{ color: 'var(--status-ok)', fontWeight: 500 }}>
-                En güncel sürümü kullanıyorsun (v{guncelleme.current_version}).
+                En güncel sürüm yüklü · v{guncelleme.current_version}
               </span>
             ) : (
               <>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-                  <span style={{ color: 'var(--brand-accent)', fontWeight: 600 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+                  <span className="catalog-mono" style={{ color: 'var(--ink-primary)', fontWeight: 500 }}>
                     Yeni sürüm hazır: v{guncelleme.latest_version}
                   </span>
                   <button
                     type="button"
                     disabled={kuruluyor}
                     onClick={simdiGuncelle}
-                    className="lg-specular"
+                    className="ekdg-control"
                     style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 6,
-                      padding: '5px 12px', fontSize: 12, fontWeight: 600,
-                      background: 'var(--status-ok)', color: '#fff',
+                      height: 32, display: 'inline-flex', alignItems: 'center', gap: 8,
+                      padding: '0 12px', fontSize: 12, fontWeight: 500,
+                      background: 'var(--brand-accent)', color: 'var(--brand-accent-ink)',
                       border: 'none', borderRadius: 'var(--radius-control)',
                       cursor: kuruluyor ? 'wait' : 'pointer',
                     }}
                   >
                     {kuruluyor
                       ? ilerleme?.stage === 'verifying'
-                        ? 'SHA-256 doğrulanıyor…'
+                        ? 'SHA-256 doğrulanıyor'
                         : ilerleme?.stage === 'installing'
-                          ? 'Yeniden başlatılıyor…'
+                          ? 'Yeniden başlatılıyor'
                           : `İndiriliyor %${ilerleme?.percent ?? 0}`
                       : guncelleme.can_self_update
                         ? 'İndir ve otomatik güncelle'
@@ -1476,17 +1478,19 @@ function HakkindaSekme() {
                 </div>
 
                 {kuruluyor && ilerleme && (
-                  <div style={{ width: '100%', maxWidth: 340 }}>
-                    <div style={{ height: 6, borderRadius: 99, background: 'var(--surface-elevated)', overflow: 'hidden' }}>
+                  <div style={{ width: '100%', maxWidth: 320 }}>
+                    <div style={{ height: 4, borderRadius: 4, background: 'var(--surface-elevated)', overflow: 'hidden' }}>
                       <div style={{
                         height: '100%',
-                        width: `${ilerleme.percent}%`,
+                        width: '100%',
                         background: 'var(--status-ok)',
-                        transition: 'width 180ms ease',
+                        transform: `scaleX(${ilerleme.percent / 100})`,
+                        transformOrigin: 'left center',
+                        transition: 'transform 160ms var(--yay-egri)',
                       }} />
                     </div>
                     {ilerleme.total_mb > 0 && (
-                      <div className="tabular" style={{ fontSize: 11, color: 'var(--ink-muted)', marginTop: 4 }}>
+                      <div className="catalog-mono" style={{ fontSize: 11, color: 'var(--ink-muted)', marginTop: 4 }}>
                         {ilerleme.downloaded_mb.toFixed(1)} MB / {ilerleme.total_mb.toFixed(1)} MB
                       </div>
                     )}

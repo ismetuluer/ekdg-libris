@@ -343,11 +343,12 @@ export default function EksikMetaModal({ onKapat, onKapakSec, onToast }: Props) 
                 )}
               </div>
 
-              <div style={{ height: 7, background: 'var(--surface-bg)', borderRadius: 99, overflow: 'hidden' }}>
+              <div style={{ height: 6, background: 'var(--surface-bg)', borderRadius: 4, overflow: 'hidden' }}>
                 <div style={{
-                  height: '100%', width: `${tamamlanmaOrani}%`,
+                  height: '100%', width: '100%',
                   background: tamamlanmaOrani === 100 ? 'var(--status-ok)' : 'var(--brand-accent)',
-                  borderRadius: 99, transition: 'width var(--yay-sure) var(--yay-egri)',
+                  transform: `scaleX(${tamamlanmaOrani / 100})`, transformOrigin: 'left center',
+                  transition: 'transform 220ms var(--yay-egri)',
                 }} />
               </div>
             </div>

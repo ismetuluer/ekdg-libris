@@ -1,39 +1,43 @@
 @import "tailwindcss";
 
-/* ─── Varsayılan Temel Değişkenler (Arşiv Kitaplığı · Açık) ─── */
+/* ─── Varsayılan Temel Değişkenler (Arşiv Kitaplığı · Nötr Taş-Kağıt · Açık) ─── */
 :root {
-  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: Georgia, "Palatino Linotype", "Book Antiqua", serif;
-  --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+  --font-ui: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Palatino Linotype", serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
   --font-boyut: 14px;
 
-  --surface-bg: #F6F2EA;
-  --surface-elevated: #EFE9DD;
-  --surface-sidebar: #EBE4D6;
-  --surface-inspector: #FAF7F1;
-  --surface-hover: rgba(45, 36, 26, 0.055);
-  --surface-active: rgba(154, 70, 42, 0.11);
+  --surface-bg: #F8F8F6;
+  --surface-elevated: #EFEFEA;
+  --surface-sidebar: #F2F2EF;
+  --surface-inspector: #FFFFFF;
+  --surface-hover: rgba(23, 22, 20, 0.045);
+  --surface-active: rgba(143, 62, 36, 0.085);
 
-  --ink-primary: #1F1B16;
-  --ink-secondary: #534A3F;
-  --ink-muted: #7C7163;
+  --ink-primary: #171614;
+  --ink-secondary: #524F4A;
+  --ink-muted: #76726B;
 
-  --line-subtle: rgba(45, 36, 26, 0.11);
-  --line-strong: rgba(45, 36, 26, 0.20);
+  --line-subtle: rgba(23, 22, 20, 0.08);
+  --line-strong: rgba(23, 22, 20, 0.16);
 
-  --brand-accent: #9A462A;
-  --brand-accent-ink: #FAF7F1;
-  --status-ok: #2F7A4D;
-  --status-danger: #B33A3A;
+  --brand-accent: #8F3E24;
+  --brand-accent-ink: #FFFFFF;
+  --status-ok: #16A34A;
+  --status-danger: #DC2626;
 
-  --shelf-wood-top: #C7AD8B;
-  --shelf-wood-face: #A78966;
-  --shelf-wood-lip: #8A6D4D;
-  --shelf-wall: #EAE2D3;
-  --shelf-shadow: rgba(34, 24, 14, 0.26);
+  --shelf-wood-top: #DCD9D0;
+  --shelf-wood-face: #C9C5BA;
+  --shelf-wood-lip: #B0ABA0;
+  --shelf-wall: #F3F2EE;
+  --shelf-shadow: rgba(23, 22, 20, 0.14);
 
-  --radius-control: 6px;
-  --radius-panel: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  --radius-chip: 4px;
+  --radius-control: 8px;
+  --radius-panel: 12px;
 
   /* Eski bileşen uyumluluğu için takma adlar */
   --bg-primary: var(--surface-bg);
@@ -48,147 +52,134 @@
   --pdf-badge: #A9382E;
 }
 
-/* ─── Şablon 1: Arşiv Kitaplığı (Koyu) ─── */
+/* ─── Şablon 1: Arşiv Kitaplığı (Nötr Grafit · Koyu) ─── */
 [data-theme-id="arsiv"][data-theme="dark"] {
-  --surface-bg: #161412;
-  --surface-elevated: #1E1B18;
-  --surface-sidebar: #1A1714;
-  --surface-inspector: #1C1916;
-  --surface-hover: rgba(240, 232, 220, 0.055);
-  --surface-active: rgba(212, 125, 92, 0.14);
-  --ink-primary: #EFE9DF;
-  --ink-secondary: #BCB2A3;
-  --ink-muted: #8E8375;
-  --line-subtle: rgba(240, 232, 220, 0.09);
-  --line-strong: rgba(240, 232, 220, 0.18);
-  --brand-accent: #D47D5C;
-  --brand-accent-ink: #161412;
-  --status-ok: #58A878;
-  --status-danger: #D96B6B;
-  --shelf-wood-top: #4B3A2A;
-  --shelf-wood-face: #382A1E;
-  --shelf-wood-lip: #261B12;
-  --shelf-wall: #12100E;
-  --shelf-shadow: rgba(0, 0, 0, 0.62);
+  --surface-bg: #141413;
+  --surface-elevated: #22221F;
+  --surface-sidebar: #10100F;
+  --surface-inspector: #191917;
+  --surface-hover: rgba(236, 236, 232, 0.05);
+  --surface-active: rgba(214, 125, 92, 0.12);
+  --ink-primary: #ECECE8;
+  --ink-secondary: #A3A29C;
+  --ink-muted: #7D7C76;
+  --line-subtle: rgba(236, 236, 232, 0.08);
+  --line-strong: rgba(236, 236, 232, 0.16);
+  --brand-accent: #D67D5C;
+  --brand-accent-ink: #141413;
+  --status-ok: #4CC38A;
+  --status-danger: #E5484D;
+  --shelf-wood-top: #2B2B28;
+  --shelf-wood-face: #21211E;
+  --shelf-wood-lip: #161614;
+  --shelf-wall: #111110;
+  --shelf-shadow: rgba(0, 0, 0, 0.36);
+  --shadow-sm: none;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-/* ─── Şablon 2: Koleksiyon Stüdyosu (Açık / Koyu) — Modern galeri, geniş boşluk, geometrik sans ─── */
+/* ─── Şablon 2: Koleksiyon Stüdyosu (Açık / Koyu) ─── */
 [data-theme-id="galeri"] {
-  --font-ui: "Segoe UI Variable Text", "Candara", "Trebuchet MS", system-ui, sans-serif;
-  --font-display: "Segoe UI Variable Display", "Candara", "Trebuchet MS", sans-serif;
+  --font-ui: "Inter", "Segoe UI Variable Text", system-ui, sans-serif;
+  --font-display: "Inter", "Segoe UI Variable Display", sans-serif;
   --radius-control: 10px;
   --radius-panel: 16px;
 }
 
 [data-theme-id="galeri"][data-theme="light"] {
-  --surface-bg: #FAFAF8;
-  --surface-elevated: #F3F2EE;
-  --surface-sidebar: #F6F5F1;
+  --surface-bg: #FAFAFA;
+  --surface-elevated: #F4F4F5;
+  --surface-sidebar: #F4F4F5;
   --surface-inspector: #FFFFFF;
-  --surface-hover: rgba(24, 28, 26, 0.045);
-  --surface-active: rgba(31, 92, 72, 0.11);
-  --ink-primary: #141916;
-  --ink-secondary: #48524C;
-  --ink-muted: #768079;
-  --line-subtle: rgba(24, 28, 26, 0.075);
-  --line-strong: rgba(24, 28, 26, 0.15);
+  --surface-hover: rgba(23, 23, 23, 0.045);
+  --surface-active: rgba(31, 92, 72, 0.09);
+  --ink-primary: #171717;
+  --ink-secondary: #525252;
+  --ink-muted: #737373;
+  --line-subtle: rgba(23, 23, 23, 0.08);
+  --line-strong: rgba(23, 23, 23, 0.15);
   --brand-accent: #1F5C48;
-  --brand-accent-ink: #FAF9F6;
-  --shelf-wood-top: #ECEAE3;
-  --shelf-wood-face: #DCD9CF;
-  --shelf-wood-lip: #C7C3B7;
-  --shelf-wall: #F7F6F2;
-  --shelf-shadow: rgba(20, 24, 22, 0.11);
+  --brand-accent-ink: #FFFFFF;
+  --shelf-wood-top: #E8E8EA;
+  --shelf-wood-face: #DCDCE0;
+  --shelf-wood-lip: #C8C8CE;
+  --shelf-wall: #FAFAFA;
+  --shelf-shadow: rgba(0, 0, 0, 0.08);
 }
 
 [data-theme-id="galeri"][data-theme="dark"] {
-  --surface-bg: #0E1113;
-  --surface-elevated: #161A1D;
-  --surface-sidebar: #121618;
-  --surface-inspector: #15191C;
-  --surface-hover: rgba(235, 240, 238, 0.055);
-  --surface-active: rgba(84, 173, 140, 0.15);
-  --ink-primary: #EEF2EF;
-  --ink-secondary: #B2BCB6;
-  --ink-muted: #7D8982;
-  --line-subtle: rgba(235, 240, 238, 0.075);
-  --line-strong: rgba(235, 240, 238, 0.15);
+  --surface-bg: #141415;
+  --surface-elevated: #232325;
+  --surface-sidebar: #0F0F10;
+  --surface-inspector: #19191B;
+  --surface-hover: rgba(237, 237, 237, 0.05);
+  --surface-active: rgba(84, 173, 140, 0.13);
+  --ink-primary: #EDEDED;
+  --ink-secondary: #A1A1A6;
+  --ink-muted: #85858B;
+  --line-subtle: rgba(237, 237, 237, 0.08);
+  --line-strong: rgba(237, 237, 237, 0.16);
   --brand-accent: #54AD8C;
   --brand-accent-ink: #0F1412;
-  --shelf-wood-top: #262C30;
-  --shelf-wood-face: #1B2023;
-  --shelf-wood-lip: #121618;
-  --shelf-wall: #0B0D0F;
-  --shelf-shadow: rgba(0, 0, 0, 0.55);
+  --shelf-wood-top: #262629;
+  --shelf-wood-face: #1D1D20;
+  --shelf-wood-lip: #141416;
+  --shelf-wall: #111112;
+  --shelf-shadow: rgba(0, 0, 0, 0.36);
+  --shadow-sm: none;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme-id="galeri"] .shelf-ledge {
-  height: 7px !important;
-  border-radius: 99px !important;
-}
-
-[data-theme-id="galeri"] .shelf-row-stage {
-  padding-top: 26px !important;
-  padding-bottom: 22px !important;
-}
-
-/* ─── Şablon 3: Katalog Tezgahı (Açık / Koyu) — Keskin köşe, yüksek yoğunluk, teknik katalog ─── */
+/* ─── Şablon 3: Katalog Tezgahı (Açık / Koyu) ─── */
 [data-theme-id="tezgah"] {
-  --font-ui: "Segoe UI", Tahoma, system-ui, sans-serif;
-  --font-display: "Cascadia Code", Consolas, "Segoe UI Variable Display", monospace;
-  --radius-control: 2px;
-  --radius-panel: 3px;
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  --radius-control: 4px;
+  --radius-panel: 6px;
 }
 
 [data-theme-id="tezgah"][data-theme="light"] {
-  --surface-bg: #EFEFEB;
-  --surface-elevated: #E5E5DF;
-  --surface-sidebar: #E2E2DC;
-  --surface-inspector: #F7F7F4;
-  --surface-hover: rgba(20, 20, 18, 0.065);
-  --surface-active: rgba(143, 98, 36, 0.14);
+  --surface-bg: #F5F5F3;
+  --surface-elevated: #EAEAE6;
+  --surface-sidebar: #EFEFEB;
+  --surface-inspector: #FFFFFF;
+  --surface-hover: rgba(20, 20, 18, 0.05);
+  --surface-active: rgba(143, 98, 36, 0.10);
   --ink-primary: #141412;
-  --ink-secondary: #40403A;
-  --ink-muted: #6C6C64;
-  --line-subtle: rgba(20, 20, 18, 0.15);
-  --line-strong: rgba(20, 20, 18, 0.28);
+  --ink-secondary: #484844;
+  --ink-muted: #6E6E68;
+  --line-subtle: rgba(20, 20, 18, 0.10);
+  --line-strong: rgba(20, 20, 18, 0.20);
   --brand-accent: #8F6224;
-  --brand-accent-ink: #FAF9F5;
-  --shelf-wood-top: #C7C4BA;
-  --shelf-wood-face: #AEAAA0;
-  --shelf-wood-lip: #8E8A80;
-  --shelf-wall: #E4E3DD;
-  --shelf-shadow: rgba(18, 18, 16, 0.22);
+  --brand-accent-ink: #FFFFFF;
+  --shelf-wood-top: #D4D4CE;
+  --shelf-wood-face: #BFBFB8;
+  --shelf-wood-lip: #A6A69E;
+  --shelf-wall: #EFEFEB;
+  --shelf-shadow: rgba(18, 18, 16, 0.12);
 }
 
 [data-theme-id="tezgah"][data-theme="dark"] {
   --surface-bg: #0F0F10;
-  --surface-elevated: #171719;
+  --surface-elevated: #1E1E20;
   --surface-sidebar: #131315;
-  --surface-inspector: #151517;
-  --surface-hover: rgba(242, 242, 240, 0.065);
-  --surface-active: rgba(209, 157, 77, 0.16);
+  --surface-inspector: #171719;
+  --surface-hover: rgba(240, 240, 236, 0.055);
+  --surface-active: rgba(209, 157, 77, 0.13);
   --ink-primary: #F0F0EC;
-  --ink-secondary: #B8B8B0;
-  --ink-muted: #82827A;
-  --line-subtle: rgba(242, 242, 240, 0.12);
-  --line-strong: rgba(242, 242, 240, 0.24);
+  --ink-secondary: #A8A8A0;
+  --ink-muted: #7C7C74;
+  --line-subtle: rgba(240, 240, 236, 0.09);
+  --line-strong: rgba(240, 240, 236, 0.18);
   --brand-accent: #D19D4D;
   --brand-accent-ink: #121213;
-  --shelf-wood-top: #323236;
-  --shelf-wood-face: #242428;
-  --shelf-wood-lip: #19191C;
-  --shelf-wall: #0B0B0C;
-  --shelf-shadow: rgba(0, 0, 0, 0.72);
-}
-
-[data-theme-id="tezgah"] .shelf-ledge {
-  height: 10px !important;
-  border-radius: 0 !important;
-}
-
-[data-theme-id="tezgah"] .display-font {
-  letter-spacing: -0.02em;
+  --shelf-wood-top: #2B2B2E;
+  --shelf-wood-face: #202023;
+  --shelf-wood-lip: #161618;
+  --shelf-wall: #0C0C0D;
+  --shelf-shadow: rgba(0, 0, 0, 0.42);
+  --shadow-sm: none;
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.48);
 }
 
 /* ─── Temel Sıfırlama ─── */
@@ -217,6 +208,14 @@ input, textarea, [contenteditable="true"], .selectable {
   -webkit-user-select: text;
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 1px;
+}
+
 #root {
   height: 100vh;
   display: flex;
@@ -231,22 +230,28 @@ input, textarea, [contenteditable="true"], .selectable {
   font-variant-numeric: tabular-nums;
 }
 
-/* ─── CSS 2.5D Fiziksel Kitaplık Rafı ─── */
+/* İmza Ayrıntı: Katalog fişi monospace sayı ve künye dizgisi */
+.catalog-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ─── CSS 2.5D Fiziksel Kitaplık Rafı (Ana Odak Anı) ─── */
 .shelf-bay {
   background: var(--shelf-wall);
   border: 1px solid var(--line-subtle);
   border-radius: var(--radius-panel);
   padding: 16px 20px 0 20px;
   position: relative;
-  box-shadow: inset 0 10px 22px rgba(0, 0, 0, 0.06);
 }
 
 .shelf-row-stage {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
+  gap: 4px;
   min-height: 204px;
-  padding: 10px 8px 0 8px;
+  padding: 12px 8px 0 8px;
   position: relative;
   z-index: 2;
   overflow-x: hidden;
@@ -254,76 +259,65 @@ input, textarea, [contenteditable="true"], .selectable {
 
 .shelf-plank {
   position: relative;
-  height: 16px;
+  height: 12px;
   margin: 0 -20px;
-  background: linear-gradient(180deg, var(--shelf-wood-top) 0%, var(--shelf-wood-face) 48%, var(--shelf-wood-lip) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.24);
-  box-shadow: 0 9px 16px -4px var(--shelf-shadow);
+  background: linear-gradient(180deg, var(--shelf-wood-top) 0%, var(--shelf-wood-face) 55%, var(--shelf-wood-lip) 100%);
+  border-top: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: 0 6px 12px -4px var(--shelf-shadow);
   z-index: 1;
 }
 
-/* ─── Yapısal Tema Paketleri (yerleşim ve malzeme farklılıkları) ─── */
-
-/* Galeri: çerçevesiz açık duvar, ince mimari raf çıtası ve geniş nefes payı */
+/* Galeri: çerçevesiz duvar, ince raf çıtası */
 [data-theme-id="galeri"] .shelf-bay {
   background: transparent;
   border: none;
   border-radius: 0;
   padding: 20px 8px 0 8px;
-  box-shadow: none;
 }
 
 [data-theme-id="galeri"] .shelf-row-stage {
   gap: 8px;
-  padding: 12px 10px 0 10px;
+  padding: 16px 8px 0 8px;
 }
 
 [data-theme-id="galeri"] .shelf-plank {
-  height: 6px;
+  height: 4px;
   margin: 0;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--shelf-wood-face);
-  border-top: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line-subtle);
   border-bottom: none;
-  box-shadow: 0 10px 24px -8px var(--shelf-shadow);
+  box-shadow: none;
 }
 
 [data-theme-id="galeri"] .book-spine {
   border-radius: 2px 2px 0 0;
-  box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset -1px 0 0 rgba(0, 0, 0, 0.22),
-    0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-/* Tezgah: yüksek yoğunluklu kompakt raf, keskin köşeler, ince metal ray */
+/* Tezgah: yüksek yoğunluklu kompakt raf, keskin köşeler */
 [data-theme-id="tezgah"] .shelf-bay {
-  padding: 10px 12px 0 12px;
-  border-radius: 3px;
-  box-shadow: none;
+  padding: 12px 12px 0 12px;
+  border-radius: 4px;
 }
 
 [data-theme-id="tezgah"] .shelf-row-stage {
   gap: 2px;
-  min-height: 186px;
-  padding: 6px 4px 0 4px;
+  min-height: 184px;
+  padding: 8px 4px 0 4px;
 }
 
 [data-theme-id="tezgah"] .shelf-plank {
-  height: 9px;
+  height: 8px;
   margin: 0 -12px;
   background: var(--shelf-wood-face);
   border-top: 1px solid var(--line-strong);
-  border-bottom: 2px solid var(--shelf-wood-lip);
+  border-bottom: 1px solid var(--shelf-wood-lip);
   box-shadow: none;
 }
 
 [data-theme-id="tezgah"] .book-spine {
   border-radius: 1px 1px 0 0;
-  box-shadow:
-    inset 1px 0 2px rgba(255, 255, 255, 0.10),
-    inset -1px 0 2px rgba(0, 0, 0, 0.28);
 }
 
 .book-spine {
@@ -335,15 +329,14 @@ input, textarea, [contenteditable="true"], .selectable {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 3px 7px 3px;
+  padding: 8px 4px;
   user-select: none;
   transform-origin: bottom center;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow:
-    inset 3px 0 6px rgba(255, 255, 255, 0.15),
-    inset -3px 0 7px rgba(0, 0, 0, 0.32),
-    inset 0 2px 3px rgba(255, 255, 255, 0.10),
-    2px 0 5px rgba(0, 0, 0, 0.22);
+    inset 2px 0 4px rgba(255, 255, 255, 0.12),
+    inset -2px 0 5px rgba(0, 0, 0, 0.24),
+    1px 0 3px rgba(0, 0, 0, 0.14);
   overflow: hidden;
 }
 
@@ -354,50 +347,46 @@ input, textarea, [contenteditable="true"], .selectable {
   background:
     linear-gradient(180deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.08) 12%,
-      rgba(0, 0, 0, 0.14) 13%,
+      rgba(255, 255, 255, 0.06) 12%,
+      rgba(0, 0, 0, 0.10) 13%,
       transparent 15%,
       transparent 84%,
-      rgba(255, 255, 255, 0.08) 85%,
-      rgba(0, 0, 0, 0.14) 86%,
+      rgba(255, 255, 255, 0.06) 85%,
+      rgba(0, 0, 0, 0.10) 86%,
       transparent 88%);
   pointer-events: none;
 }
 
 .book-spine:hover {
-  transform: translateY(-9px);
-  box-shadow:
-    inset 3px 0 6px rgba(255, 255, 255, 0.20),
-    inset -3px 0 7px rgba(0, 0, 0, 0.35),
-    0 14px 20px -6px rgba(0, 0, 0, 0.44);
+  transform: translateY(-4px);
   z-index: 10;
 }
 
 .book-spine.is-selected {
-  transform: translateY(-11px);
+  transform: translateY(-6px);
   outline: 2px solid var(--brand-accent);
   outline-offset: 2px;
   z-index: 12;
 }
 
 .book-spine.is-leaning {
-  transform: rotate(-6deg) translateX(4px);
+  transform: rotate(-5deg) translateX(4px);
   margin-left: 8px;
-  margin-right: 5px;
+  margin-right: 4px;
 }
 
 .book-spine.is-leaning:hover {
-  transform: rotate(-2deg) translateY(-9px) translateX(4px);
+  transform: rotate(-2deg) translateY(-4px) translateX(4px);
 }
 
 .spine-title {
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.1;
-  max-height: 116px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  max-height: 120px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -408,7 +397,7 @@ input, textarea, [contenteditable="true"], .selectable {
   writing-mode: vertical-rl;
   font-size: 9px;
   opacity: 0.78;
-  max-height: 46px;
+  max-height: 44px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -419,27 +408,24 @@ input, textarea, [contenteditable="true"], .selectable {
   flex-shrink: 0;
   width: 120px;
   height: 180px;
-  margin: 0 10px;
-  border-radius: 2px 5px 5px 2px;
+  margin: 0 8px;
+  border-radius: 2px 6px 6px 2px;
   cursor: pointer;
   overflow: hidden;
   user-select: none;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow:
-    inset 6px 0 10px rgba(0, 0, 0, 0.24),
-    4px 4px 14px rgba(0, 0, 0, 0.28);
+    inset 4px 0 8px rgba(0, 0, 0, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
 .book-faceout:hover {
-  transform: translateY(-8px);
-  box-shadow:
-    inset 6px 0 10px rgba(0, 0, 0, 0.24),
-    6px 14px 22px rgba(0, 0, 0, 0.36);
+  transform: translateY(-4px);
   z-index: 10;
 }
 
 .book-faceout.is-selected {
-  transform: translateY(-10px);
+  transform: translateY(-6px);
   outline: 2px solid var(--brand-accent);
   outline-offset: 2px;
   z-index: 12;
@@ -449,9 +435,9 @@ input, textarea, [contenteditable="true"], .selectable {
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
-  margin: 0 10px;
+  margin: 0 8px;
   flex-shrink: 0;
-  gap: 1px;
+  gap: 2px;
 }
 
 .book-horizontal {
@@ -463,15 +449,15 @@ input, textarea, [contenteditable="true"], .selectable {
   justify-content: space-between;
   padding: 0 10px;
   user-select: none;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.16),
-    inset 0 -3px 5px rgba(0, 0, 0, 0.28),
-    0 3px 6px rgba(0, 0, 0, 0.20);
+    inset 0 1px 2px rgba(255, 255, 255, 0.14),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.22),
+    0 2px 4px rgba(0, 0, 0, 0.14);
 }
 
 .book-horizontal:hover {
-  transform: translateX(6px);
+  transform: translateX(4px);
   z-index: 10;
 }
 
@@ -482,9 +468,9 @@ input, textarea, [contenteditable="true"], .selectable {
 }
 
 /* ─── Kaydırma Çubuğu ─── */
-::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
 
 @keyframes ekdg-spin {

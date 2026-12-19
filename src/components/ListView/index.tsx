@@ -9,7 +9,7 @@ import { yilCikar } from '../../lib/kitapGruplama';
 import FormatRozeti from '../FormatRozeti';
 import SutunMenu from './SutunMenu';
 
-const ROW_H = 42;
+const ROW_H = 40;
 const MIN_COL = 50;
 
 interface Props {
@@ -98,9 +98,9 @@ export default function ListView({ kitaplar, bicimHaritasi, onContextMenu }: Pro
       case 'yayinevi':
         return <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{kitap.yayinevi ?? '—'}</span>;
       case 'yayin_tarihi':
-        return <span className="tabular">{yilCikar(kitap.yayin_tarihi) ?? '—'}</span>;
+        return <span className="catalog-mono" style={{ fontSize: 12 }}>{yilCikar(kitap.yayin_tarihi) ?? '—'}</span>;
       case 'sayfa_sayisi':
-        return <span className="tabular">{kitap.sayfa_sayisi ?? '—'}</span>;
+        return <span className="catalog-mono" style={{ fontSize: 12 }}>{kitap.sayfa_sayisi ?? '—'}</span>;
       case 'dil':
         return <span>{kitap.dil ?? '—'}</span>;
       case 'tur':
@@ -111,7 +111,7 @@ export default function ListView({ kitaplar, bicimHaritasi, onContextMenu }: Pro
         );
       case 'puan':
         return (
-          <span className="tabular" style={{ color: kitap.puan != null ? 'var(--ink-primary)' : 'var(--ink-muted)', fontWeight: kitap.puan != null ? 500 : 400 }}>
+          <span className="catalog-mono" style={{ fontSize: 12, color: kitap.puan != null ? 'var(--ink-primary)' : 'var(--ink-muted)', fontWeight: kitap.puan != null ? 500 : 400 }}>
             {kitap.puan != null ? kitap.puan.toFixed(2) : '—'}
           </span>
         );

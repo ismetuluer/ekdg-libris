@@ -54,43 +54,45 @@ export default function BookDetail({ kitap, grup, onKapat, onKapakSec, onToast }
           width: '100%', maxWidth: 940, maxHeight: '88vh',
           background: 'var(--surface-inspector)',
           border: '1px solid var(--line-strong)',
-          borderRadius: 'calc(var(--radius-panel) + 4px)',
-          boxShadow: '0 28px 72px rgba(0,0,0,0.42)',
+          borderRadius: 'var(--radius-panel)',
+          boxShadow: 'var(--shadow-float)',
           display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative',
         }}
       >
         {/* Kapat düğmesi */}
         <button
+          type="button"
           onClick={onKapat}
           aria-label="Kapat"
           style={{
             position: 'absolute', top: 16, right: 16, zIndex: 4,
             width: 32, height: 32, borderRadius: 'var(--radius-control)',
             background: 'var(--surface-inspector)', border: '1px solid var(--line-subtle)',
-            color: 'var(--ink-secondary)', cursor: 'pointer',
+            color: 'var(--ink-muted)', cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}
         >
-          <X size={15} strokeWidth={1.6} />
+          <X size={16} strokeWidth={1.5} />
         </button>
 
-        {/* Üst Editoryal Başlık Şeridi (Kapak renginden hafif atmosfer tonu) */}
+        {/* Üst Editoryal Başlık Şeridi (sakin nötr yüzey, renkli degrade yok) */}
         <div style={{
           padding: '28px 32px 24px',
-          background: `linear-gradient(135deg, ${palet.bg}24 0%, var(--surface-elevated) 62%, var(--surface-inspector) 100%)`,
+          background: 'var(--surface-bg)',
           borderBottom: '1px solid var(--line-subtle)',
           display: 'flex',
           gap: 28,
           alignItems: 'flex-start',
         }}>
           {/* Kapak + Değiştir */}
-          <div style={{ width: 176, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ width: 176, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{
               position: 'relative',
               width: 176, aspectRatio: '2 / 3',
-              borderRadius: '3px 8px 8px 3px', overflow: 'hidden',
+              borderRadius: '2px 8px 8px 2px', overflow: 'hidden',
               background: palet.bg, color: palet.ink,
-              boxShadow: 'inset 7px 0 14px rgba(0,0,0,0.28), 0 16px 34px rgba(0,0,0,0.26)',
+              border: '1px solid var(--line-subtle)',
+              boxShadow: 'inset 5px 0 10px rgba(0,0,0,0.20), 0 8px 20px rgba(0,0,0,0.16)',
             }}>
               {kitap.kapakDosya ? (
                 <img
@@ -436,8 +438,8 @@ function StatKutusu({
       borderRadius: 'var(--radius-control)',
     }}>
       <div style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginBottom: 3 }}>{etiket}</div>
-      <div className={tabular ? 'tabular' : undefined} style={{
-        fontSize: 12.5, fontWeight: 600, color: 'var(--ink-primary)',
+      <div className={tabular ? 'catalog-mono' : undefined} style={{
+        fontSize: 13, fontWeight: 500, color: 'var(--ink-primary)',
         display: 'flex', alignItems: 'center', gap: 4,
         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
       }} title={deger}>

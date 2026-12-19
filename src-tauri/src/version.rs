@@ -3,7 +3,7 @@ use rusqlite::params;
 
 use crate::{changelog, db};
 
-pub const APP_VERSION: &str = "1.0.0";
+pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Changelog içeriğini embed eder; build'de derlenir.
 const CHANGELOG_MD: &str = include_str!("../../resources/changelog.md");

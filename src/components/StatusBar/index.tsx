@@ -16,16 +16,16 @@ export interface CanliDurum {
 }
 
 interface Props {
-  gosterilenSayi:    number;
-  toplamDosya:       number;
-  birlesikMod:       boolean;
-  seciliSayi?:       number;
-  onSecimTemizle?:   () => void;
-  zoomGoster?:       boolean;
-  kartGenislik?:     number;
-  onKartGenislik?:   (n: number) => void;
-  durum:             CanliDurum;
-  onDurduruldu?:     (tur: 'kapak' | 'meta') => void;
+  gosterilenSayi:  number;
+  toplamDosya:     number;
+  birlesikMod:     boolean;
+  seciliSayi?:     number;
+  onSecimTemizle?: () => void;
+  zoomGoster?:     boolean;
+  kartGenislik?:   number;
+  onKartGenislik?: (n: number) => void;
+  durum:           CanliDurum;
+  onDurduruldu?:   (tur: 'kapak' | 'meta') => void;
 }
 
 export default function StatusBar({
@@ -82,42 +82,42 @@ export default function StatusBar({
     <footer
       ref={popRef}
       style={{
-        height: 28,
+        height: 32,
         flexShrink: 0,
         background: 'var(--surface-sidebar)',
         borderTop: '1px solid var(--line-subtle)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 14px',
-        fontSize: 11.5,
+        padding: '0 16px',
+        fontSize: 12,
         color: 'var(--ink-muted)',
         position: 'relative',
       }}
     >
-      {/* Sol: Koleksiyon özeti + çoklu seçim göstergesi */}
-      <div className="tabular" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      {/* Sol: Koleksiyon özeti (katalog fişi monospace) */}
+      <div className="catalog-mono" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
           {birlesikMod && gosterilenSayi !== toplamDosya ? (
             <>
-              <Odometer value={gosterilenSayi} /> kitap · {toplamDosya.toLocaleString('tr-TR')} sürüm
+              <Odometer value={gosterilenSayi} /> cilt · {toplamDosya.toLocaleString('tr-TR')} sürüm
             </>
           ) : (
             <>
-              <Odometer value={toplamDosya} /> kitap
+              <Odometer value={toplamDosya} /> cilt
             </>
           )}
         </span>
         {seciliSayi > 1 && (
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'var(--brand-accent)', fontWeight: 500 }}>
-            · {seciliSayi} seçili
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--ink-primary)', fontWeight: 500 }}>
+            {seciliSayi} seçili
             {onSecimTemizle && (
               <button
                 type="button"
                 onClick={onSecimTemizle}
                 style={{
                   background: 'none', border: 'none', padding: 0, cursor: 'pointer',
-                  color: 'var(--ink-muted)', fontSize: 11, textDecoration: 'underline',
+                  color: 'var(--ink-muted)', fontSize: 12, textDecoration: 'underline',
                 }}
               >
                 Temizle
@@ -127,19 +127,20 @@ export default function StatusBar({
         )}
       </div>
 
-      {/* Orta/Sağ: Zoom çubuğu ve canlı işlem göstergesi */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      {/* Sağ: Yakınlaştırma ve canlı işlem göstergesi */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         {zoomGoster && onKartGenislik && (
           <div
             title="Kapak boyutu (Ctrl + fare tekerleği)"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
           >
             <button
               type="button"
               onClick={() => onKartGenislik(Math.max(96, kartGenislik - 16))}
+              aria-label="Küçült"
               style={{ background: 'none', border: 'none', padding: 2, cursor: 'pointer', color: 'var(--ink-muted)', display: 'flex' }}
             >
-              <ZoomOut size={12} />
+              <ZoomOut size={16} strokeWidth={1.5} />
             </button>
             <input
               type="range"
@@ -148,78 +149,86 @@ export default function StatusBar({
               step={4}
               value={kartGenislik}
               onChange={(e) => onKartGenislik(Number(e.target.value))}
-              style={{ width: 88, accentColor: 'var(--brand-accent)', cursor: 'pointer' }}
+              style={{ width: 96, accentColor: 'var(--brand-accent)', cursor: 'pointer' }}
             />
             <button
               type="button"
               onClick={() => onKartGenislik(Math.min(240, kartGenislik + 16))}
+              aria-label="Büyüt"
               style={{ background: 'none', border: 'none', padding: 2, cursor: 'pointer', color: 'var(--ink-muted)', display: 'flex' }}
             >
-              <ZoomIn size={12} />
+              <ZoomIn size={16} strokeWidth={1.5} />
             </button>
           </div>
         )}
 
-      {/* Sağ: Canlı işlem göstergesi */}
-      <button
-        type="button"
-        onClick={() => setAcik((v) => !v)}
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 7,
-          maxWidth: 480,
-          padding: '2px 8px',
-          border: 'none',
-          borderRadius: 4,
-          background: aktifSayi > 0 ? 'var(--surface-active)' : 'transparent',
-          color: aktifSayi > 0 ? 'var(--brand-accent)' : 'var(--ink-muted)',
-          fontSize: 11.5,
-          cursor: 'pointer',
-          fontWeight: aktifSayi > 0 ? 500 : 400,
-        }}
-      >
-        {aktifSayi > 0 ? (
-          <Loader2 size={12} className="ekdg-spin" style={{ flexShrink: 0 }} />
-        ) : (
-          <CheckCircle2 size={12} style={{ flexShrink: 0, opacity: 0.7 }} />
-        )}
-        <span className="tabular" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {ozetMetin()}
-        </span>
-        {aktifSayi > 1 && (
-          <span className="tabular" style={{ fontSize: 10.5, opacity: 0.85, flexShrink: 0 }}>
-            +{aktifSayi - 1}
+        <button
+          type="button"
+          onClick={() => setAcik((v) => !v)}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 8,
+            height: 24,
+            maxWidth: 440,
+            padding: '0 8px',
+            border: 'none',
+            borderRadius: 'var(--radius-chip)',
+            background: aktifSayi > 0 ? 'var(--surface-active)' : 'transparent',
+            color: aktifSayi > 0 ? 'var(--brand-accent)' : 'var(--ink-muted)',
+            fontSize: 12,
+            cursor: 'pointer',
+            fontWeight: aktifSayi > 0 ? 500 : 400,
+          }}
+        >
+          {aktifSayi > 0 ? (
+            <Loader2 size={14} strokeWidth={1.5} className="ekdg-spin" style={{ flexShrink: 0 }} />
+          ) : (
+            <CheckCircle2 size={14} strokeWidth={1.5} style={{ flexShrink: 0 }} />
+          )}
+          <span className="catalog-mono" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {ozetMetin()}
           </span>
-        )}
-        <ChevronUp size={12} style={{ flexShrink: 0, transform: acik ? 'rotate(180deg)' : 'none', transition: 'transform 140ms' }} />
-      </button>
+          {aktifSayi > 1 && (
+            <span className="catalog-mono" style={{ fontSize: 11, flexShrink: 0 }}>
+              +{aktifSayi - 1}
+            </span>
+          )}
+          <ChevronUp
+            size={14}
+            strokeWidth={1.5}
+            style={{ flexShrink: 0, transform: acik ? 'rotate(180deg)' : 'none', transition: 'transform 140ms var(--yay-egri)' }}
+          />
+        </button>
       </div>
 
       {/* İşlem Merkezi Popover */}
       {acik && (
-        <div style={{
-          position: 'absolute',
-          right: 12,
-          bottom: 34,
-          width: 340,
-          background: 'var(--surface-inspector)',
-          border: '1px solid var(--line-strong)',
-          borderRadius: 'var(--radius-panel)',
-          boxShadow: '0 14px 38px rgba(0,0,0,0.28)',
-          padding: 14,
-          zIndex: 120,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 12,
-        }}>
-          <div style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+        <div
+          className="interrupt-popover"
+          style={{
+            position: 'absolute',
+            right: 16,
+            bottom: 36,
+            width: 344,
+            background: 'var(--surface-inspector)',
+            border: '1px solid var(--line-strong)',
+            borderRadius: 'var(--radius-panel)',
+            boxShadow: 'var(--shadow-float)',
+            padding: 16,
+            zIndex: 120,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 12,
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--ink-primary)' }}>
             İşlem merkezi
           </div>
 
           {aktifSayi === 0 ? (
-            <div style={{ fontSize: 12, color: 'var(--ink-muted)', padding: '6px 0' }}>
-              Arka planda çalışan işlem yok.
+            <div style={{ fontSize: 12, color: 'var(--ink-muted)', padding: '4px 0' }}>
+              Arka planda çalışan işlem yok
             </div>
           ) : (
             <>
@@ -234,7 +243,7 @@ export default function StatusBar({
               {kapakAktif && durum.kapak && (
                 <IslemSatiri
                   baslik="Kapak çıkarma ve indirme"
-                  alt={durum.kapak.son_baslik || 'İşleniyor…'}
+                  alt={durum.kapak.son_baslik || 'İşleniyor'}
                   yuzde={Math.round((durum.kapak.tamamlanan / Math.max(1, durum.kapak.toplam)) * 100)}
                   etiket={`${durum.kapak.tamamlanan}/${durum.kapak.toplam}`}
                   onDurdur={() => durdur('kapak')}
@@ -243,7 +252,7 @@ export default function StatusBar({
               {metaAktif && durum.meta && (
                 <IslemSatiri
                   baslik="Meta veri güncelleme"
-                  alt={durum.meta.son_baslik || 'İşleniyor…'}
+                  alt={durum.meta.son_baslik || 'İşleniyor'}
                   yuzde={Math.round((durum.meta.tamamlanan / Math.max(1, durum.meta.toplam)) * 100)}
                   etiket={`${durum.meta.tamamlanan}/${durum.meta.toplam}`}
                   onDurdur={() => durdur('meta')}
@@ -271,11 +280,11 @@ function IslemSatiri({
   onDurdur?: () => void;
 }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-primary)' }}>{baslik}</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span className="tabular" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{etiket}</span>
+          <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{etiket}</span>
           {onDurdur && (
             <button
               type="button"
@@ -285,30 +294,33 @@ function IslemSatiri({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 4,
-                padding: '2px 7px',
-                fontSize: 11,
+                height: 24,
+                padding: '0 8px',
+                fontSize: 12,
                 background: 'transparent',
                 color: 'var(--status-danger)',
                 border: '1px solid var(--line-strong)',
-                borderRadius: 4,
+                borderRadius: 'var(--radius-chip)',
                 cursor: 'pointer',
               }}
             >
-              <Square size={9} fill="currentColor" /> Durdur
+              <Square size={10} fill="currentColor" /> Durdur
             </button>
           )}
         </div>
       </div>
-      <div style={{ height: 4, borderRadius: 99, background: 'var(--surface-elevated)', overflow: 'hidden' }}>
+      <div style={{ height: 4, borderRadius: 4, background: 'var(--surface-elevated)', overflow: 'hidden' }}>
         <div style={{
           height: '100%',
-          width: `${Math.max(4, Math.min(100, yuzde))}%`,
+          width: '100%',
           background: 'var(--brand-accent)',
-          transition: 'width 180ms ease',
+          transform: `scaleX(${Math.max(0.04, Math.min(1, yuzde / 100))})`,
+          transformOrigin: 'left center',
+          transition: 'transform 160ms var(--yay-egri)',
         }} />
       </div>
       <div style={{
-        fontSize: 11,
+        fontSize: 12,
         color: 'var(--ink-muted)',
         overflow: 'hidden',
         textOverflow: 'ellipsis',

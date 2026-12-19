@@ -339,16 +339,16 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
 
   return (
     <aside style={{
-      width: 336, flexShrink: 0,
+      width: 344, flexShrink: 0,
       background: 'var(--surface-inspector)',
       borderLeft: '1px solid var(--line-subtle)',
       display: 'flex', flexDirection: 'column', overflowY: 'auto',
     }}>
-      {/* Üst Odak Alanı: Büyük Kapak, Başlık ve Yazar */}
+      {/* Üst Odak Alanı: Kapak, Başlık ve Yazar */}
       <div style={{
-        padding: '20px 20px 16px',
+        padding: '24px 20px 20px',
         borderBottom: '1px solid var(--line-subtle)',
-        background: 'var(--surface-elevated)',
+        background: 'var(--surface-bg)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -359,14 +359,15 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
           title={onKapakSec ? 'Kapağı değiştirmek için tıkla' : undefined}
           style={{
             position: 'relative',
-            width: 132,
-            height: 196,
-            borderRadius: '3px 7px 7px 3px',
+            width: 128,
+            height: 192,
+            borderRadius: '2px 8px 8px 2px',
             overflow: 'hidden',
             background: palet.bg,
             color: palet.ink,
-            boxShadow: 'inset 6px 0 12px rgba(0,0,0,0.28), 0 12px 26px rgba(0,0,0,0.22)',
-            marginBottom: 14,
+            border: '1px solid var(--line-subtle)',
+            boxShadow: 'inset 4px 0 8px rgba(0,0,0,0.18), 0 6px 16px rgba(0,0,0,0.14)',
+            marginBottom: 16,
             cursor: onKapakSec ? 'pointer' : 'default',
           }}
         >
@@ -379,15 +380,15 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
             />
           ) : (
             <div style={{ padding: 12, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', textAlign: 'left' }}>
-              <div className="display-font" style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.25 }}>
+              <div className="display-font" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.25 }}>
                 {incelemeKitap.baslik}
               </div>
-              <div className="tabular" style={{ fontSize: 10, opacity: 0.8 }}>
-                {incelemeKitap.sayfa_sayisi ? `${incelemeKitap.sayfa_sayisi} s.` : incelemeKitap.dosyaTuru.toUpperCase()}
+              <div className="catalog-mono" style={{ fontSize: 11, opacity: 0.8 }}>
+                {incelemeKitap.sayfa_sayisi ? `${incelemeKitap.sayfa_sayisi} s` : incelemeKitap.dosyaTuru.toUpperCase()}
               </div>
             </div>
           )}
-          <div style={{ position: 'absolute', bottom: 6, right: 6, display: 'flex', gap: 3 }}>
+          <div style={{ position: 'absolute', bottom: 8, right: 8, display: 'flex', gap: 4 }}>
             {(idToGrup?.get(incelemeKitap.id)?.bicimler ?? [incelemeKitap.dosyaTuru]).map((b) => (
               <FormatRozeti key={b} tur={b} boyut={20} />
             ))}
@@ -396,98 +397,106 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
 
         <h2 className="display-font selectable" style={{
           margin: 0,
-          fontSize: 17.5,
-          fontWeight: 600,
-          lineHeight: 1.28,
+          fontSize: 20,
+          fontWeight: 500,
+          lineHeight: 1.25,
           color: 'var(--ink-primary)',
           maxWidth: '100%',
         }}>
           {incelemeKitap.baslik}
         </h2>
-        <div className="selectable" style={{ fontSize: 13, color: 'var(--brand-accent)', fontWeight: 500, marginTop: 4 }}>
+        <div className="selectable" style={{ fontSize: 13, color: 'var(--ink-secondary)', fontWeight: 400, marginTop: 4 }}>
           {incelemeKitap.yazar.join(', ') || 'Yazar belirtilmemiş'}
         </div>
 
-        <div className="tabular" style={{
-          fontSize: 11.5,
+        <div className="catalog-mono" style={{
+          fontSize: 12,
           color: 'var(--ink-muted)',
           marginTop: 8,
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          gap: '4px 10px',
+          gap: '4px 12px',
         }}>
           {incelemeKitap.yayinevi && <span>{incelemeKitap.yayinevi}</span>}
           {yilCikar(incelemeKitap.yayin_tarihi) && <span>{yilCikar(incelemeKitap.yayin_tarihi)}</span>}
-          {incelemeKitap.sayfa_sayisi && <span>{incelemeKitap.sayfa_sayisi} sayfa</span>}
+          {incelemeKitap.sayfa_sayisi && <span>{incelemeKitap.sayfa_sayisi} s</span>}
           {incelemeKitap.puan != null && (
-            <span style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>
+            <span style={{ color: 'var(--ink-primary)', fontWeight: 500 }}>
               {incelemeKitap.puan.toFixed(2)} / 5
-              {incelemeKitap.oy_sayisi ? ` · ${incelemeKitap.oy_sayisi.toLocaleString('tr-TR')} oy` : ''}
             </span>
           )}
         </div>
 
         {/* Ana Eylem Satırı */}
-        <div style={{ display: 'flex', gap: 6, marginTop: 14, width: '100%' }}>
+        <div style={{ display: 'flex', gap: 8, marginTop: 16, width: '100%' }}>
           <button
+            type="button"
             onClick={() => kitabiOku(incelemeKitap).catch((e) => onToast(`Dosya açılamadı: ${e}`))}
             disabled={!incelemeKitap.dosyaYolu}
+            className="ekdg-control"
             style={{
-              flex: 1, padding: '7px 10px', fontSize: 12.5, fontWeight: 500,
+              flex: 1, height: 32, padding: '0 12px', fontSize: 13, fontWeight: 500,
               background: 'var(--brand-accent)', color: 'var(--brand-accent-ink)',
               border: 'none', borderRadius: 'var(--radius-control)',
               cursor: incelemeKitap.dosyaYolu ? 'pointer' : 'not-allowed',
               opacity: incelemeKitap.dosyaYolu ? 1 : 0.45,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             }}
           >
-            <BookOpen size={14} strokeWidth={1.6} />
+            <BookOpen size={16} strokeWidth={1.5} />
             Kitabı aç
           </button>
 
           <button
+            type="button"
             onClick={() => favoriToggle(incelemeKitap.id)}
             title={incelemeKitap.favori ? 'Seçkiden çıkar' : 'Seçkiye ekle'}
+            className="ekdg-control"
             style={{
               ...iconBtnStyle,
-              color: incelemeKitap.favori ? 'var(--brand-accent)' : 'var(--ink-secondary)',
-              background: incelemeKitap.favori ? 'var(--surface-active)' : 'transparent',
+              color: incelemeKitap.favori ? 'var(--brand-accent)' : 'var(--ink-muted)',
+              background: incelemeKitap.favori ? 'var(--surface-active)' : 'var(--surface-inspector)',
             }}
           >
-            <Heart size={14} strokeWidth={1.6} fill={incelemeKitap.favori ? 'currentColor' : 'none'} />
+            <Heart size={16} strokeWidth={1.5} fill={incelemeKitap.favori ? 'currentColor' : 'none'} />
           </button>
 
           <button
+            type="button"
             onClick={() => okunduToggle(incelemeKitap.id)}
             title={incelemeKitap.okundu ? 'Okunmadı işaretle' : 'Okundu işaretle'}
+            className="ekdg-control"
             style={{
               ...iconBtnStyle,
-              color: incelemeKitap.okundu ? 'var(--status-ok)' : 'var(--ink-secondary)',
+              color: incelemeKitap.okundu ? 'var(--status-ok)' : 'var(--ink-muted)',
+              background: 'var(--surface-inspector)',
             }}
           >
-            <Check size={14} strokeWidth={1.8} />
+            <Check size={16} strokeWidth={1.5} />
           </button>
 
           <button
+            type="button"
             onClick={() => tamDetayAc(incelemeKitap.id)}
-            title="Tam editoryal görünüm"
-            style={iconBtnStyle}
+            title="Ayrıntılı kitap kartı"
+            className="ekdg-control"
+            style={{ ...iconBtnStyle, background: 'var(--surface-inspector)', color: 'var(--ink-muted)' }}
           >
-            <Maximize2 size={14} strokeWidth={1.6} />
+            <Maximize2 size={16} strokeWidth={1.5} />
           </button>
         </div>
       </div>
 
-      {/* Sekmeler (kayan yaylı alt çizgi) */}
+      {/* Sekmeler */}
       <div
         ref={tabTrackRef}
         style={{
           position: 'relative',
           display: 'flex',
           borderBottom: '1px solid var(--line-subtle)',
-          padding: '0 16px',
-          gap: 14,
+          padding: '0 20px',
+          gap: 16,
         }}
       >
         {tabLens.ready && (
@@ -498,10 +507,9 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
               left: 0,
               height: 2,
               background: 'var(--brand-accent)',
-              borderRadius: 99,
               transform: `translateX(${tabLens.left}px)`,
               width: tabLens.width,
-              transition: 'transform 280ms var(--yay-egri), width 280ms var(--yay-egri)',
+              transition: 'transform 220ms var(--yay-egri)',
               pointerEvents: 'none',
             }}
           />
@@ -515,13 +523,15 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
         ].map((t) => (
           <button
             key={t.id}
+            type="button"
             data-tab-active={sekme === t.id ? 'true' : 'false'}
             onClick={() => setSekme(t.id)}
             className="lens-item"
             style={{
-              padding: '9px 0',
-              fontSize: 12.5,
-              fontWeight: sekme === t.id ? 600 : 500,
+              height: 36,
+              padding: 0,
+              fontSize: 13,
+              fontWeight: sekme === t.id ? 500 : 400,
               background: 'none',
               border: 'none',
               color: sekme === t.id ? 'var(--ink-primary)' : 'var(--ink-muted)',
@@ -534,21 +544,22 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
       </div>
 
       {/* Sekme İçeriği */}
-      <div style={{ padding: '16px 18px', flex: 1, display: 'flex', flexDirection: 'column', gap: 14, fontSize: 12.5 }}>
+      <div style={{ padding: 20, flex: 1, display: 'flex', flexDirection: 'column', gap: 16, fontSize: 13 }}>
         {sekme === 'aciklama' && (
           <>
             {incelemeKitap.tur.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {incelemeKitap.tur.map((t) => (
                   <span
                     key={t}
                     style={{
-                      padding: '3px 8px',
-                      fontSize: 11,
-                      borderRadius: 99,
-                      background: 'var(--surface-active)',
-                      color: 'var(--brand-accent)',
-                      fontWeight: 500,
+                      padding: '2px 8px',
+                      fontSize: 12,
+                      borderRadius: 'var(--radius-chip)',
+                      background: 'var(--surface-elevated)',
+                      border: '1px solid var(--line-subtle)',
+                      color: 'var(--ink-secondary)',
+                      fontWeight: 400,
                     }}
                   >
                     {t}
@@ -560,12 +571,12 @@ export default function Inspector({ onToast, idToGrup, onKapakSec }: Props) {
             <div>
               <div style={labelStyle}>Açıklama</div>
               {incelemeKitap.aciklama ? (
-                <p className="selectable" style={{ margin: 0, color: 'var(--ink-secondary)', lineHeight: 1.68, whiteSpace: 'pre-line' }}>
+                <p className="selectable" style={{ margin: 0, color: 'var(--ink-secondary)', lineHeight: 1.65, whiteSpace: 'pre-line' }}>
                   {incelemeKitap.aciklama}
                 </p>
               ) : (
-                <div style={{ color: 'var(--ink-muted)', fontStyle: 'italic' }}>
-                  Bu kitap için henüz açıklama yok.
+                <div style={{ color: 'var(--ink-muted)' }}>
+                  Bu kitap için henüz açıklama eklenmedi
                 </div>
               )}
             </div>

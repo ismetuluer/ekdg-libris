@@ -233,20 +233,20 @@ export default function ContextMenu({
         background: 'var(--surface-inspector)',
         border: '1px solid var(--line-strong)',
         borderRadius: 'var(--radius-panel)',
-        boxShadow: '0 14px 36px rgba(0,0,0,0.32)',
-        padding: '4px 0',
+        boxShadow: 'var(--shadow-float)',
+        padding: 4,
         outline: 'none',
       }}
     >
       {/* Bağlam başlığı */}
       <div style={{
-        padding: '6px 14px 7px',
+        padding: '6px 12px 8px',
         borderBottom: '1px solid var(--line-subtle)',
-        marginBottom: 3,
+        marginBottom: 4,
       }}>
         <div style={{
           fontSize: 12,
-          fontWeight: 600,
+          fontWeight: 500,
           color: 'var(--ink-primary)',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -261,7 +261,7 @@ export default function ContextMenu({
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
-            marginTop: 1,
+            marginTop: 2,
           }}>
             {kitap.yazar.join(', ')}
           </div>
@@ -306,39 +306,44 @@ export default function ContextMenu({
               }}
               style={{
                 width: '100%',
+                height: 32,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: 10,
-                padding: '7px 14px',
-                background: focusIdx === idx ? 'var(--surface-active)' : 'transparent',
+                gap: 8,
+                padding: '0 10px',
+                borderRadius: 'calc(var(--radius-panel) - 4px)',
+                background: focusIdx === idx ? 'var(--surface-elevated)' : 'transparent',
                 border: 'none',
                 color: item.danger ? 'var(--status-danger)' : 'var(--ink-primary)',
-                fontSize: 12.5,
+                fontSize: 13,
                 cursor: 'pointer',
                 textAlign: 'left',
                 outline: 'none',
               }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                <Icon size={14} strokeWidth={1.6} />
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ width: 16, display: 'inline-flex', justifyContent: 'center', color: item.danger ? 'var(--status-danger)' : 'var(--ink-muted)' }}>
+                  <Icon size={16} strokeWidth={1.5} />
+                </span>
                 <span>{label}</span>
               </span>
-              {altVar && <ChevronRight size={13} color="var(--ink-muted)" />}
+              {altVar && <ChevronRight size={14} strokeWidth={1.5} color="var(--ink-muted)" />}
             </button>
 
             {altAcik && (
               <div
+                className="interrupt-popover"
                 style={{
                   position: 'absolute',
                   top: -4,
-                  ...(altSolAc ? { right: '100%', marginRight: 2 } : { left: '100%', marginLeft: 2 }),
+                  ...(altSolAc ? { right: '100%', marginRight: 4 } : { left: '100%', marginLeft: 4 }),
                   width: SUBMENU_WIDTH,
                   background: 'var(--surface-inspector)',
                   border: '1px solid var(--line-strong)',
                   borderRadius: 'var(--radius-panel)',
-                  boxShadow: '0 14px 36px rgba(0,0,0,0.32)',
-                  padding: '4px 0',
+                  boxShadow: 'var(--shadow-float)',
+                  padding: 4,
                   zIndex: 10000,
                 }}
               >
@@ -353,7 +358,7 @@ export default function ContextMenu({
                       onKapat();
                     }}
                     onMouseEnter={(e) => {
-                      if (!sub.devreDisi) e.currentTarget.style.background = 'var(--surface-active)';
+                      if (!sub.devreDisi) e.currentTarget.style.background = 'var(--surface-elevated)';
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.background = 'transparent';
@@ -361,12 +366,13 @@ export default function ContextMenu({
                     style={{
                       width: '100%',
                       display: 'block',
-                      padding: '7px 14px',
+                      padding: '6px 10px',
+                      borderRadius: 'calc(var(--radius-panel) - 4px)',
                       background: 'transparent',
                       border: 'none',
                       color: sub.devreDisi ? 'var(--ink-muted)' : 'var(--ink-primary)',
                       opacity: sub.devreDisi ? 0.55 : 1,
-                      fontSize: 12.5,
+                      fontSize: 13,
                       cursor: sub.devreDisi ? 'default' : 'pointer',
                       textAlign: 'left',
                     }}

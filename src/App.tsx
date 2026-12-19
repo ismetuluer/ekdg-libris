@@ -128,19 +128,6 @@ export default function App() {
     };
   }, []);
 
-  // Cinegy stili optik kenar parlaklığı (.lg-specular) fare izleyici
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest('.lg-specular') as HTMLElement | null;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onMove);
-  }, []);
-
   // Başlangıç güncelleme durumu ("v1.x.x kuruldu") + arka planda sessiz sürüm denetimi
   useEffect(() => {
     if (!isTauri()) return;
@@ -523,25 +510,20 @@ export default function App() {
     >
       {/* Üst Başlık Çubuğu */}
       <header style={{
-        height: 48, flexShrink: 0,
+        height: 56, flexShrink: 0,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: '0 16px', gap: 14,
+        padding: '0 20px', gap: 16,
         borderBottom: '1px solid var(--line-subtle)',
         background: 'var(--surface-bg)',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexShrink: 0 }}>
-          <EkdgLogo size={26} />
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 5 }}>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
-              EKDG
-            </span>
-            <span className="display-font" style={{ fontSize: 17, fontWeight: 600, letterSpacing: '-0.015em' }}>
-              Libris
-            </span>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+          <EkdgLogo size={24} />
+          <span style={{ fontSize: 16, fontWeight: 500, letterSpacing: '-0.01em', color: 'var(--ink-primary)' }}>
+            EKDG Libris
+          </span>
         </div>
 
-        {/* Sıvı Genişleyen Arama Kapsülü (Cinegy LiquidSearch ilhamlı) */}
+        {/* Arama */}
         <LiquidSearch
           inputRef={aramaRef}
           value={aramaMetni}
@@ -570,48 +552,51 @@ export default function App() {
             disabled={yukleniyor}
             onClick={() => taramaBaslat()}
             title="Kütüphane klasörlerini tara"
-            className="lg-specular"
+            className="ekdg-control"
             style={{
-              display: 'flex', alignItems: 'center', gap: 6,
-              padding: '6px 11px', fontSize: 12.5, fontWeight: 500,
-              background: 'transparent', color: 'var(--ink-secondary)',
+              height: 32,
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '0 12px', fontSize: 13, fontWeight: 500,
+              background: 'var(--surface-elevated)', color: 'var(--ink-primary)',
               border: '1px solid var(--line-subtle)', borderRadius: 'var(--radius-control)',
               cursor: yukleniyor ? 'wait' : 'pointer',
               opacity: yukleniyor ? 0.65 : 1,
             }}
           >
-            <RefreshCw size={13} strokeWidth={1.6} className={yukleniyor ? 'ekdg-spin' : ''} />
-            {yukleniyor ? 'Taranıyor…' : 'Tara'}
+            <RefreshCw size={16} strokeWidth={1.5} color="var(--ink-muted)" className={yukleniyor ? 'ekdg-spin' : ''} />
+            {yukleniyor ? 'Taranıyor' : 'Tara'}
           </button>
 
           <button
             type="button"
             onClick={() => setKitapEkleAcik(true)}
             title="Elle veya matbu kitap ekle"
-            className="lg-specular"
+            className="ekdg-control"
             style={{
-              display: 'flex', alignItems: 'center', gap: 6,
-              padding: '6px 11px', fontSize: 12.5, fontWeight: 500,
-              background: 'transparent', color: 'var(--ink-secondary)',
+              height: 32,
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '0 12px', fontSize: 13, fontWeight: 500,
+              background: 'var(--surface-elevated)', color: 'var(--ink-primary)',
               border: '1px solid var(--line-subtle)', borderRadius: 'var(--radius-control)',
               cursor: 'pointer',
             }}
           >
-            <BookPlus size={13} strokeWidth={1.6} /> Kitap ekle
+            <BookPlus size={16} strokeWidth={1.5} color="var(--ink-muted)" /> Kitap ekle
           </button>
 
           <button
             type="button"
             onClick={klasorEkle}
-            className="lg-specular"
+            className="ekdg-control"
             style={{
-              display: 'flex', alignItems: 'center', gap: 6,
-              padding: '6px 12px', fontSize: 12.5, fontWeight: 500,
+              height: 32,
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '0 16px', fontSize: 13, fontWeight: 500,
               background: 'var(--brand-accent)', color: 'var(--brand-accent-ink)',
               border: 'none', borderRadius: 'var(--radius-control)', cursor: 'pointer',
             }}
           >
-            <Plus size={14} strokeWidth={1.8} /> Klasör ekle
+            <Plus size={16} strokeWidth={1.5} /> Klasör ekle
           </button>
         </div>
       </header>
@@ -621,30 +606,28 @@ export default function App() {
         <div
           className="interrupt-popover"
           style={{
-            padding: '8px 18px',
+            padding: '8px 20px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 12,
-            fontSize: 12.5,
-            background: startupUpdateNotice.failed_reason
-              ? 'color-mix(in srgb, var(--status-danger) 12%, var(--surface-elevated))'
-              : 'color-mix(in srgb, var(--status-ok) 12%, var(--surface-elevated))',
-            borderBottom: `1px solid ${startupUpdateNotice.failed_reason ? 'var(--status-danger)' : 'var(--status-ok)'}`,
+            fontSize: 13,
+            background: 'var(--surface-elevated)',
+            borderBottom: '1px solid var(--line-subtle)',
             color: 'var(--ink-primary)',
           }}
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             {startupUpdateNotice.failed_reason ? (
-              <AlertTriangle size={15} color="var(--status-danger)" />
+              <AlertTriangle size={16} strokeWidth={1.5} color="var(--status-danger)" />
             ) : (
-              <CheckCircle2 size={15} color="var(--status-ok)" />
+              <CheckCircle2 size={16} strokeWidth={1.5} color="var(--status-ok)" />
             )}
             {startupUpdateNotice.failed_reason ? (
               <span>Güncelleme tamamlanamadı: {startupUpdateNotice.failed_reason}</span>
             ) : (
               <span>
-                EKDG Libris v{startupUpdateNotice.just_installed_version} başarıyla kuruldu.
+                EKDG Libris v{startupUpdateNotice.just_installed_version} kuruldu
               </span>
             )}
           </span>
@@ -655,13 +638,13 @@ export default function App() {
                 onClick={() => openUrl(startupUpdateNotice.release_url).catch(() => {})}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 4,
-                  padding: '3px 9px', fontSize: 11.5, fontWeight: 500,
+                  height: 24, padding: '0 8px', fontSize: 12, fontWeight: 500,
                   background: 'var(--surface-inspector)', color: 'var(--ink-primary)',
-                  border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-control)',
+                  border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-chip)',
                   cursor: 'pointer',
                 }}
               >
-                Sürüm notları <ExternalLink size={11} />
+                Sürüm notları <ExternalLink size={12} strokeWidth={1.5} />
               </button>
             )}
             <button
@@ -670,10 +653,10 @@ export default function App() {
               aria-label="Kapat"
               style={{
                 background: 'none', border: 'none', cursor: 'pointer',
-                color: 'var(--ink-muted)', display: 'inline-flex', padding: 2,
+                color: 'var(--ink-muted)', display: 'inline-flex', padding: 4,
               }}
             >
-              <X size={14} />
+              <X size={16} strokeWidth={1.5} />
             </button>
           </span>
         </div>

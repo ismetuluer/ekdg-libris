@@ -52,33 +52,33 @@ export default function ThemesPluginsView() {
   }, []);
 
   return (
-    <div style={{ padding: '26px 34px', overflowY: 'auto', height: '100%', maxWidth: 940 }}>
+    <div style={{ padding: '24px 32px', overflowY: 'auto', height: '100%', maxWidth: 960 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
-        <h1 className="display-font" style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>
+        <h1 className="display-font" style={{ margin: 0, fontSize: 28, fontWeight: 500, lineHeight: 1.15 }}>
           Temalar ve eklentiler
         </h1>
-        <button onClick={() => gorunumDegistir('ayarlar')} style={secBtn}>
-          <Palette size={13} strokeWidth={1.6} /> Renk ve görünüm
+        <button type="button" onClick={() => gorunumDegistir('ayarlar')} style={secBtn}>
+          <Palette size={16} strokeWidth={1.5} color="var(--ink-muted)" /> Renk ve görünüm
         </button>
       </div>
 
       {/* Yapısal Tema Paketleri */}
       <section style={{ marginBottom: 32 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-          <h2 style={{ margin: 0, fontSize: 14.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 500, color: 'var(--ink-primary)' }}>
             Yapısal temalar
           </h2>
           <div style={{ display: 'flex', gap: 8 }}>
-            <button onClick={() => temalariYenile()} style={secBtn}>
-              <RefreshCw size={13} strokeWidth={1.6} /> Yenile
+            <button type="button" onClick={() => temalariYenile()} style={secBtn}>
+              <RefreshCw size={16} strokeWidth={1.5} color="var(--ink-muted)" /> Yenile
             </button>
-            <button onClick={() => isTauri() && temaKlasoruAc()} style={secBtn}>
-              <FolderOpen size={13} strokeWidth={1.6} /> Klasörü aç
+            <button type="button" onClick={() => isTauri() && temaKlasoruAc()} style={secBtn}>
+              <FolderOpen size={16} strokeWidth={1.5} color="var(--ink-muted)" /> Klasörü aç
             </button>
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 16 }}>
           {temalar.map((t) => {
             const aktif = temaId === t.id;
             return (
@@ -87,19 +87,19 @@ export default function ThemesPluginsView() {
                 onClick={() => temaSec(t.id)}
                 style={{
                   background: 'var(--surface-inspector)',
-                  border: `1.5px solid ${aktif ? 'var(--brand-accent)' : 'var(--line-subtle)'}`,
+                  border: `1px solid ${aktif ? 'var(--brand-accent)' : 'var(--line-subtle)'}`,
                   borderRadius: 'var(--radius-panel)',
-                  padding: 14,
+                  padding: 16,
                   cursor: 'pointer',
-                  transition: 'border-color 140ms',
+                  transition: 'border-color 140ms var(--yay-egri)',
                 }}
               >
                 <TemaOnizlemeMinisi tema={t} />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--ink-primary)' }}>{t.ad}</span>
-                  {aktif && <Check size={15} strokeWidth={2} color="var(--brand-accent)" />}
+                  <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--ink-primary)' }}>{t.ad}</span>
+                  {aktif && <Check size={16} strokeWidth={1.5} color="var(--brand-accent)" />}
                 </div>
-                <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 4, lineHeight: 1.45 }}>
+                <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 4, lineHeight: 1.5 }}>
                   {t.aciklama}
                 </div>
               </div>
@@ -111,11 +111,11 @@ export default function ThemesPluginsView() {
       {/* Modüller ve Eklentiler */}
       <section>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-          <h2 style={{ margin: 0, fontSize: 14.5, fontWeight: 600, color: 'var(--ink-primary)' }}>
+          <h2 style={{ margin: 0, fontSize: 14, fontWeight: 500, color: 'var(--ink-primary)' }}>
             Modüller
           </h2>
-          <button onClick={() => isTauri() && eklentiKlasoruAc()} style={secBtn}>
-            <FolderOpen size={13} strokeWidth={1.6} /> Eklenti klasörü
+          <button type="button" onClick={() => isTauri() && eklentiKlasoruAc()} style={secBtn}>
+            <FolderOpen size={16} strokeWidth={1.5} color="var(--ink-muted)" /> Eklenti klasörü
           </button>
         </div>
 

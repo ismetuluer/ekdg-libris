@@ -198,7 +198,7 @@ export default function ShelfView({ kitaplar, mod, bicimHaritasi, onContextMenu 
   return (
     <div
       ref={parentRef}
-      style={{ flex: 1, overflowY: 'auto', padding: '18px 22px', position: 'relative' }}
+      style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', position: 'relative' }}
     >
       <div style={{ height: virtualizer.getTotalSize(), position: 'relative', width: '100%' }}>
         {virtualizer.getVirtualItems().map((vRow) => {
@@ -212,11 +212,11 @@ export default function ShelfView({ kitaplar, mod, bicimHaritasi, onContextMenu 
                 left: 0,
                 width: '100%',
                 transform: `translateY(${vRow.start}px)`,
-                paddingBottom: 22,
+                paddingBottom: 24,
               }}
             >
               <section className="shelf-bay">
-                <div style={{
+                <div className="catalog-mono" style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -225,7 +225,7 @@ export default function ShelfView({ kitaplar, mod, bicimHaritasi, onContextMenu 
                   color: 'var(--ink-muted)',
                 }}>
                   <span>Raf {raf.index + 1}</span>
-                  <span className="tabular">{raf.adet} cilt</span>
+                  <span>{raf.adet} cilt</span>
                 </div>
 
                 <div className="shelf-row-stage">
@@ -260,7 +260,7 @@ export default function ShelfView({ kitaplar, mod, bicimHaritasi, onContextMenu 
                             style={{
                               fontSize: yaziBoyutu,
                               whiteSpace: 'nowrap',
-                              letterSpacing: yaziBoyutu <= 9.2 ? '-0.02em' : '0',
+                              letterSpacing: '0.01em',
                             }}
                           >
                             {anaMetin}

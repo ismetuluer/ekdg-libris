@@ -269,8 +269,8 @@ export function temaUygula(temaId: string, mod: string, palet?: PaletAyarlari | 
 export function fontUygula(fontUI: string | null, fontBoyut: number | null) {
   if (fontUI) {
     const ailesi = fontUI === 'system'
-      ? '"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif'
-      : `"${fontUI}", "Segoe UI", sans-serif`;
+      ? '"Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif'
+      : `"${fontUI}", "Inter", "Segoe UI", sans-serif`;
     document.documentElement.style.setProperty('--font-ui', ailesi);
     document.body.style.fontFamily = ailesi;
   }

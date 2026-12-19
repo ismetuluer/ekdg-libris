@@ -1,3 +1,11 @@
+## [1.0.1] - 2026-12-20
+### İyileştirme
+- Tam unslop tasarım yenilemesi: nötr taş ve grafit yüzeyler, 4 piksel ızgara hizalaması ve sakinleştirilmiş vurgu kullanımı
+- Inter, Newsreader ve IBM Plex Mono katalog fişi tipografi sistemi
+- Okuma Atlası ekranı yeniden kurgulandı: dört yalın sayısal özet kartı, geniş ana yayın dönemi grafiği ve tek vurgulu sıralı listeler
+- Tüm simgeler 16 piksel ve 1.5 çizgi kalınlığına eşitlendi, gereksiz cam parlamaları ve düzen animasyonları kaldırıldı
+- Üst arama kapsülü, güncelleme düğmesi, bağlam menüsü, sağ inceleme paneli ve ayarlar metinleri sadeleştirildi
+
 ## [1.0.0] - 2026-12-20
 ### Yeni
 - EKDG Libris markası ve Mimari Sırtlar vektör logosu

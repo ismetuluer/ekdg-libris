@@ -11,137 +11,52 @@ import {
 import { kitapSirtPaleti } from '../../theme/themeEngine';
 import { useKitapStore } from '../../stores/kitapStore';
 
-const CILT_RENKLERI = [
-  '#8C3F2B',
-  '#2F5E4E',
-  '#35526B',
-  '#8E6327',
-  '#633245',
-  '#4B5D3B',
-  '#5A4636',
-  '#3E4E5E',
-  '#7A3E3E',
-  '#3F5E5B',
-];
+// ─── Sıralı Liste (Tek Vurgu: Yalnızca Birinci Sıra) ─────────────────────────
 
-const BICIM_RENKLERI: Record<string, string> = {
-  EPUB:  '#3B7A57',
-  PDF:   '#B03A2E',
-  Matbu: '#8A5A32',
-  Diğer: '#6E665C',
-};
-
-// ─── SVG Halka (Donut) Grafiği ───────────────────────────────────────────────
-
-function HalkaGrafik({
-  dilimler,
-  merkezUst,
-  merkezAlt,
-}: {
-  dilimler: { ad: string; sayi: number; renk: string }[];
-  merkezUst: string;
-  merkezAlt: string;
-}) {
-  const toplam = Math.max(1, dilimler.reduce((t, d) => t + d.sayi, 0));
-  const r = 46;
-  const cevre = 2 * Math.PI * r;
-  let biriken = 0;
-
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-      <svg width={124} height={124} viewBox="0 0 124 124" style={{ flexShrink: 0 }}>
-        <circle cx="62" cy="62" r={r} fill="none" stroke="var(--surface-elevated)" strokeWidth="14" />
-        {dilimler.map((d) => {
-          const oran = d.sayi / toplam;
-          const uzunluk = Math.max(0, oran * cevre - (dilimler.length > 1 ? 2 : 0));
-          const offset = -biriken * cevre;
-          biriken += oran;
-          return (
-            <circle
-              key={d.ad}
-              cx="62"
-              cy="62"
-              r={r}
-              fill="none"
-              stroke={d.renk}
-              strokeWidth="14"
-              strokeDasharray={`${uzunluk} ${cevre}`}
-              strokeDashoffset={offset}
-              transform="rotate(-90 62 62)"
-              strokeLinecap="butt"
-            />
-          );
-        })}
-        <text x="62" y="59" textAnchor="middle" fill="var(--ink-primary)" style={{ fontSize: 18, fontWeight: 700, fontFamily: 'var(--font-display)' }}>
-          {merkezUst}
-        </text>
-        <text x="62" y="75" textAnchor="middle" fill="var(--ink-muted)" style={{ fontSize: 10.5 }}>
-          {merkezAlt}
-        </text>
-      </svg>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 7, flex: 1, minWidth: 0 }}>
-        {dilimler.map((d) => {
-          const yuzde = Math.round((d.sayi / toplam) * 100);
-          return (
-            <div key={d.ad} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, fontSize: 12.5 }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, color: 'var(--ink-secondary)' }}>
-                <span style={{ width: 9, height: 9, borderRadius: 2, background: d.renk, flexShrink: 0 }} />
-                {d.ad}
-              </span>
-              <span className="tabular" style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>
-                {d.sayi.toLocaleString('tr-TR')}{' '}
-                <span style={{ fontWeight: 400, color: 'var(--ink-muted)', fontSize: 11 }}>%{yuzde}</span>
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-// ─── Yatay Kitap Sırtı Yığını Grafiği ────────────────────────────────────────
-
-function SirtYiginiGrafik({ baslik, veriler }: { baslik: string; veriler: SayimOge[] }) {
+function SiraliListe({ baslik, veriler }: { baslik: string; veriler: SayimOge[] }) {
   const maks = Math.max(1, ...veriler.map((v) => v.sayi));
   return (
     <div style={kartStil}>
       <div style={kartBaslik}>{baslik}</div>
       {veriler.length === 0 ? (
-        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Henüz veri yok.</div>
+        <div style={{ fontSize: 13, color: 'var(--ink-muted)' }}>Henüz veri yok</div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-          {veriler.map((v, i) => {
-            const genislik = Math.max(24, Math.round((v.sayi / maks) * 100));
-            const renk = CILT_RENKLERI[i % CILT_RENKLERI.length];
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {veriler.slice(0, 8).map((v, i) => {
+            const oran = Math.max(0.06, v.sayi / maks);
+            const lider = i === 0;
             return (
-              <div key={v.ad} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ flex: 1, background: 'var(--surface-elevated)', borderRadius: 4, overflow: 'hidden' }}>
-                  <div style={{
-                    width: `${genislik}%`,
-                    background: renk,
-                    color: '#F5EFE6',
-                    padding: '6px 11px',
-                    borderRadius: '3px 5px 5px 3px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 8,
-                    boxShadow: 'inset 0 2px 3px rgba(255,255,255,0.14), inset 0 -2px 4px rgba(0,0,0,0.24)',
-                    position: 'relative',
+              <div key={v.ad} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
+                  <span style={{
+                    fontSize: 13,
+                    fontWeight: lider ? 500 : 400,
+                    color: lider ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
                   }}>
-                    <span style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 7,
-                      fontSize: 12, fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                    }}>
-                      <span style={{ width: 2, height: 12, borderRadius: 1, background: 'rgba(232,199,138,0.85)', flexShrink: 0 }} />
-                      {v.ad}
-                    </span>
-                    <span className="tabular" style={{ fontSize: 11.5, fontWeight: 600, opacity: 0.92, flexShrink: 0 }}>
-                      {v.sayi}
-                    </span>
-                  </div>
+                    {v.ad}
+                  </span>
+                  <span className="catalog-mono" style={{
+                    fontSize: 12,
+                    color: lider ? 'var(--ink-primary)' : 'var(--ink-muted)',
+                    fontWeight: lider ? 500 : 400,
+                    flexShrink: 0,
+                  }}>
+                    {v.sayi.toLocaleString('tr-TR')}
+                  </span>
+                </div>
+                <div style={{ height: 4, borderRadius: 2, background: 'var(--surface-elevated)', overflow: 'hidden' }}>
+                  <div
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      background: lider ? 'var(--brand-accent)' : 'var(--line-strong)',
+                      transform: `scaleX(${oran})`,
+                      transformOrigin: 'left center',
+                    }}
+                  />
                 </div>
               </div>
             );
@@ -152,16 +67,17 @@ function SirtYiginiGrafik({ baslik, veriler }: { baslik: string; veriler: SayimO
   );
 }
 
-// ─── SVG Yayın Dönemi Alan Grafiği ───────────────────────────────────────────
+// ─── Ana Grafik: Yayın Dönemleri (Sayfanın Baskın Grafiği) ──────────────────
 
-function AlanGrafik({ baslik, veriler }: { baslik: string; veriler: SayimOge[] }) {
-  const gosterilen = veriler.slice(-9);
+function AnaYayinGrafigi({ veriler }: { veriler: SayimOge[] }) {
+  const gosterilen = veriler.slice(-10);
   const maks = Math.max(1, ...gosterilen.map((v) => v.sayi));
-  const w = 440;
-  const h = 148;
-  const padX = 24;
-  const padY = 20;
-  const altY = h - 26;
+  const zirve = gosterilen.reduce((m, v) => (v.sayi > m.sayi ? v : m), gosterilen[0] ?? { ad: '', sayi: 0 });
+  const w = 640;
+  const h = 232;
+  const padX = 28;
+  const padY = 24;
+  const altY = h - 32;
 
   const noktalar = gosterilen.map((v, i) => {
     const x = gosterilen.length === 1
@@ -178,41 +94,71 @@ function AlanGrafik({ baslik, veriler }: { baslik: string; veriler: SayimOge[] }
 
   return (
     <div style={kartStil}>
-      <div style={kartBaslik}>{baslik}</div>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 16 }}>
+        <div style={{ ...kartBaslik, marginBottom: 0 }}>Yayın dönemleri</div>
+        {zirve.ad && (
+          <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+            En yoğun dönem: {zirve.ad} · {zirve.sayi} cilt
+          </span>
+        )}
+      </div>
       {noktalar.length === 0 ? (
-        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Yayın yılı bilgisi henüz yok.</div>
+        <div style={{ fontSize: 13, color: 'var(--ink-muted)' }}>Yayın yılı bilgisi henüz yok</div>
       ) : (
-        <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', height: 158, display: 'block' }}>
+        <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', height: 232, display: 'block' }}>
           <defs>
             <linearGradient id="ekdgAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--brand-accent)" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="var(--brand-accent)" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="var(--brand-accent)" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="var(--brand-accent)" stopOpacity="0.0" />
             </linearGradient>
           </defs>
           {[0.25, 0.5, 0.75, 1].map((r) => {
             const gy = altY - r * (altY - padY);
-            return <line key={r} x1={padX} y1={gy} x2={w - padX} y2={gy} stroke="var(--line-subtle)" strokeDasharray="3 3" />;
+            return <line key={r} x1={padX} y1={gy} x2={w - padX} y2={gy} stroke="var(--line-subtle)" />;
           })}
+          <line x1={padX} y1={altY} x2={w - padX} y2={altY} stroke="var(--line-strong)" />
           {alan && <path d={alan} fill="url(#ekdgAreaGrad)" />}
-          {cizgi && <path d={cizgi} fill="none" stroke="var(--brand-accent)" strokeWidth="2.4" strokeLinejoin="round" />}
-          {noktalar.map((p) => (
-            <g key={p.ad}>
-              <circle cx={p.x} cy={p.y} r="4" fill="var(--surface-inspector)" stroke="var(--brand-accent)" strokeWidth="2.2" />
-              <text x={p.x} y={p.y - 8} textAnchor="middle" fill="var(--ink-primary)" style={{ fontSize: 10, fontWeight: 600 }}>
-                {p.sayi}
-              </text>
-              <text x={p.x} y={h - 6} textAnchor="middle" fill="var(--ink-muted)" style={{ fontSize: 10 }}>
-                {p.ad}
-              </text>
-            </g>
-          ))}
+          {cizgi && <path d={cizgi} fill="none" stroke="var(--brand-accent)" strokeWidth="2" strokeLinejoin="round" />}
+          {noktalar.map((p) => {
+            const enYuksek = p.ad === zirve.ad;
+            return (
+              <g key={p.ad}>
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r={enYuksek ? 4.5 : 3}
+                  fill={enYuksek ? 'var(--brand-accent)' : 'var(--surface-inspector)'}
+                  stroke="var(--brand-accent)"
+                  strokeWidth="2"
+                />
+                <text
+                  x={p.x}
+                  y={p.y - 10}
+                  textAnchor="middle"
+                  fill={enYuksek ? 'var(--ink-primary)' : 'var(--ink-muted)'}
+                  style={{ fontSize: 11, fontFamily: 'var(--font-mono)', fontWeight: enYuksek ? 500 : 400 }}
+                >
+                  {p.sayi}
+                </text>
+                <text
+                  x={p.x}
+                  y={h - 8}
+                  textAnchor="middle"
+                  fill="var(--ink-muted)"
+                  style={{ fontSize: 11, fontFamily: 'var(--font-mono)' }}
+                >
+                  {p.ad}
+                </text>
+              </g>
+            );
+          })}
         </svg>
       )}
     </div>
   );
 }
 
-// ─── Gerçek Kapaklı Vitrin Rafı ──────────────────────────────────────────────
+// ─── Gerçek Kapaklı Vitrin Rafı (Odak Anı) ──────────────────────────────────
 
 function KapakVitrini({
   baslik,
@@ -220,18 +166,18 @@ function KapakVitrini({
   rozetFn,
   onAc,
 }: {
-  baslik: string;
+  baslik:   string;
   kitaplar: VitrinKitap[];
-  rozetFn: (k: VitrinKitap) => string;
-  onAc: (id: number) => void;
+  rozetFn:  (k: VitrinKitap) => string;
+  onAc:     (id: number) => void;
 }) {
   return (
     <div style={kartStil}>
       <div style={kartBaslik}>{baslik}</div>
       {kitaplar.length === 0 ? (
-        <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Henüz yeterli veri yok.</div>
+        <div style={{ fontSize: 13, color: 'var(--ink-muted)' }}>Henüz yeterli veri yok</div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 16 }}>
           {kitaplar.map((k) => {
             const palet = kitapSirtPaleti(k.id, k.sirt_rengi);
             return (
@@ -239,37 +185,39 @@ function KapakVitrini({
                 key={k.id}
                 type="button"
                 onClick={() => onAc(k.id)}
+                className="ekdg-control"
                 style={{
                   border: 'none', background: 'none', padding: 0, cursor: 'pointer', textAlign: 'left',
                 }}
               >
                 <div style={{
                   position: 'relative', width: '100%', aspectRatio: '2 / 3',
-                  borderRadius: '2px 5px 5px 2px', overflow: 'hidden',
+                  borderRadius: '2px 6px 6px 2px', overflow: 'hidden',
                   background: palet.bg, color: palet.ink,
-                  boxShadow: 'inset 4px 0 8px rgba(0,0,0,0.24), 0 6px 14px rgba(0,0,0,0.16)',
-                  marginBottom: 6,
+                  border: '1px solid var(--line-subtle)',
+                  boxShadow: 'inset 4px 0 8px rgba(0,0,0,0.18)',
+                  marginBottom: 8,
                 }}>
                   {k.kapak_dosya ? (
                     <img src={k.kapak_dosya} alt={k.baslik} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   ) : (
-                    <div className="display-font" style={{ padding: 8, fontSize: 11, fontWeight: 600, lineHeight: 1.25 }}>
+                    <div className="display-font" style={{ padding: 8, fontSize: 12, fontWeight: 500, lineHeight: 1.25 }}>
                       {k.baslik}
                     </div>
                   )}
-                  <span className="tabular" style={{
-                    position: 'absolute', bottom: 5, right: 5,
-                    padding: '2px 6px', borderRadius: 4, fontSize: 10.5, fontWeight: 700,
-                    background: 'rgba(20, 18, 16, 0.82)', color: '#F5EFE6',
+                  <span className="catalog-mono" style={{
+                    position: 'absolute', bottom: 4, right: 4,
+                    padding: '2px 6px', borderRadius: 'var(--radius-chip)', fontSize: 11, fontWeight: 500,
+                    background: 'rgba(20, 18, 16, 0.84)', color: '#F5EFE6',
                   }}>
                     {rozetFn(k)}
                   </span>
                 </div>
-                <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ink-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--ink-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {k.baslik}
                 </div>
-                <div style={{ fontSize: 10.5, color: 'var(--ink-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {k.yazar || 'Yazar yok'}
+                <div style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  {k.yazar || 'Yazar bilinmiyor'}
                 </div>
               </button>
             );
@@ -303,123 +251,193 @@ export default function StatsHub() {
 
   if (!veri) {
     return (
-      <div style={{ padding: '28px 34px', color: 'var(--ink-muted)', fontSize: 13 }}>
-        {yukleniyor ? 'Okuma atlası hazırlanıyor…' : 'İstatistik verisi yüklenemedi.'}
+      <div style={{ padding: '24px 32px', color: 'var(--ink-muted)', fontSize: 13 }}>
+        {yukleniyor ? 'Okuma atlası hazırlanıyor' : 'İstatistik verisi yüklenemedi'}
       </div>
     );
   }
 
   const okumaOrani = veri.toplam_kitap > 0 ? Math.round((veri.okunan_kitap / veri.toplam_kitap) * 100) : 0;
-  const tahminiSaat = Math.round((veri.toplam_sayfa * 1.5) / 60);
+  const kapakOrani = veri.toplam_kitap > 0 ? Math.round((veri.kapakli_kitap / veri.toplam_kitap) * 100) : 0;
   const okunanSaat = Math.round((veri.okunan_sayfa * 1.5) / 60);
-
-  const bicimDilimler = veri.bicim_dagilimi.map((b) => ({
-    ad: b.ad,
-    sayi: b.sayi,
-    renk: BICIM_RENKLERI[b.ad] ?? '#6E665C',
-  }));
-
-  const okumaDilimler = [
-    { ad: 'Okundu',    sayi: veri.okunan_kitap, renk: '#2F7A4D' },
-    { ad: 'Okunacak',  sayi: Math.max(0, veri.toplam_kitap - veri.okunan_kitap), renk: 'var(--line-strong)' },
-  ];
-
+  const bicimToplam = Math.max(1, veri.bicim_dagilimi.reduce((t, b) => t + b.sayi, 0));
   const puanMaks = Math.max(1, ...veri.puan_histogrami.map((p) => p.sayi));
 
   return (
-    <div style={{ padding: '26px 34px 44px', overflowY: 'auto', height: '100%' }}>
-      <div style={{ maxWidth: 1100 }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+    <div style={{ padding: '24px 32px 48px', overflowY: 'auto', height: '100%' }}>
+      <div style={{ maxWidth: 1120 }}>
+        {/* Sayfa Başlığı */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
           <div>
-            <h1 className="display-font" style={{ margin: 0, fontSize: 23, fontWeight: 600 }}>
+            <h1 className="display-font" style={{ margin: 0, fontSize: 28, fontWeight: 500, lineHeight: 1.15 }}>
               Okuma atlası
             </h1>
-            <div className="tabular" style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 2, display: 'flex', flexWrap: 'wrap', gap: 5, alignItems: 'baseline' }}>
-              <Odometer value={veri.toplam_kitap} /> cilt · <Odometer value={veri.toplam_sayfa} /> sayfa · yaklaşık <Odometer value={tahminiSaat} /> saatlik okuma arşivi
+            <div className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)', marginTop: 4, display: 'flex', gap: 6, alignItems: 'baseline' }}>
+              <Odometer value={veri.toplam_kitap} /> cilt · <Odometer value={veri.toplam_sayfa} /> sayfa · %{kapakOrani} kapaklı
             </div>
           </div>
           <button
             type="button"
             disabled={yukleniyor}
             onClick={yukle}
+            className="ekdg-control"
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: 6,
-              padding: '6px 12px', fontSize: 12,
-              background: 'transparent', color: 'var(--ink-secondary)',
+              height: 32,
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '0 12px', fontSize: 13, fontWeight: 500,
+              background: 'var(--surface-elevated)', color: 'var(--ink-primary)',
               border: '1px solid var(--line-subtle)', borderRadius: 'var(--radius-control)', cursor: 'pointer',
             }}
           >
-            <RefreshCw size={13} className={yukleniyor ? 'ekdg-spin' : ''} /> Yenile
+            <RefreshCw size={16} strokeWidth={1.5} color="var(--ink-muted)" className={yukleniyor ? 'ekdg-spin' : ''} /> Yenile
           </button>
         </div>
 
-        {/* Üst Halka Grafikler ve Özet */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 16, marginBottom: 16 }}>
-          <div style={kartStil}>
-            <div style={kartBaslik}>Okuma ilerlemesi</div>
-            <HalkaGrafik dilimler={okumaDilimler} merkezUst={`%${okumaOrani}`} merkezAlt="tamamlandı" />
-          </div>
+        {/* 4 Yalın Sayısal Özet Kartı */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16, marginBottom: 24 }}>
+          <StatKart
+            etiket="Toplam cilt"
+            deger={veri.toplam_kitap.toLocaleString('tr-TR')}
+            alt={`${veri.favori_kitap.toLocaleString('tr-TR')} seçki`}
+          />
+          <StatKart
+            etiket="Okunan"
+            deger={veri.okunan_kitap.toLocaleString('tr-TR')}
+            alt={`%${okumaOrani} tamamlandı`}
+            vurgulu
+          />
+          <StatKart
+            etiket="Okunan sayfa"
+            deger={veri.okunan_sayfa.toLocaleString('tr-TR')}
+            alt={`yaklaşık ${okunanSaat.toLocaleString('tr-TR')} saat`}
+          />
+          <StatKart
+            etiket="Ortalama puan"
+            deger={veri.ortalama_puan ? veri.ortalama_puan.toFixed(2) : '—'}
+            alt="5 üzerinden ortalama"
+          />
+        </div>
 
-          <div style={kartStil}>
-            <div style={kartBaslik}>Biçim dağılımı</div>
-            <HalkaGrafik
-              dilimler={bicimDilimler}
-              merkezUst={veri.toplam_kitap.toLocaleString('tr-TR')}
-              merkezAlt="toplam cilt"
-            />
-          </div>
+        {/* Asimetrik Ana Satır: Geniş Ana Grafik (2/3) + Biçim Dağılımı (1/3) */}
+        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16, marginBottom: 24 }}>
+          <AnaYayinGrafigi veriler={veri.yil_dagilimi} />
 
-          <div style={{ ...kartStil, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <MiniStat etiket="Ortalama puan" deger={veri.ortalama_puan ? veri.ortalama_puan.toFixed(2) : '—'} />
-            <MiniStat etiket="Seçki kitaplar" deger={veri.favori_kitap.toLocaleString('tr-TR')} />
-            <MiniStat etiket="Okunan sayfa" deger={veri.okunan_sayfa.toLocaleString('tr-TR')} />
-            <MiniStat etiket="Okuma süresi" deger={`~${okunanSaat} sa`} />
+          <div style={{ ...kartStil, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div>
+              <div style={kartBaslik}>Biçim paylaşımı</div>
+              {/* Tek yığılmış paylaşım çubuğu */}
+              <div style={{
+                display: 'flex', height: 8, borderRadius: 4, overflow: 'hidden',
+                background: 'var(--surface-elevated)', marginBottom: 20, gap: 2,
+              }}>
+                {veri.bicim_dagilimi.map((b, i) => (
+                  <div
+                    key={b.ad}
+                    style={{
+                      flex: b.sayi,
+                      background: i === 0 ? 'var(--brand-accent)' : i === 1 ? 'var(--ink-secondary)' : 'var(--line-strong)',
+                    }}
+                  />
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                {veri.bicim_dagilimi.map((b, i) => {
+                  const yuzde = Math.round((b.sayi / bicimToplam) * 100);
+                  return (
+                    <div key={b.ad} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 13 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--ink-secondary)' }}>
+                        <span style={{
+                          width: 8, height: 8, borderRadius: 2,
+                          background: i === 0 ? 'var(--brand-accent)' : i === 1 ? 'var(--ink-secondary)' : 'var(--line-strong)',
+                        }} />
+                        {b.ad}
+                      </span>
+                      <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-primary)' }}>
+                        {b.sayi.toLocaleString('tr-TR')}{' '}
+                        <span style={{ color: 'var(--ink-muted)' }}>%{yuzde}</span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div style={{
+              marginTop: 20, paddingTop: 12, borderTop: '1px solid var(--line-subtle)',
+              display: 'flex', justifyContent: 'space-between', fontSize: 12, color: 'var(--ink-muted)',
+            }}>
+              <span>Meta verisi tam</span>
+              <span className="catalog-mono" style={{ color: 'var(--ink-primary)' }}>
+                {veri.meta_tam_kitap.toLocaleString('tr-TR')} / {veri.toplam_kitap.toLocaleString('tr-TR')}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Kitap Sırtı Yığınları: Türler ve Yazarlar */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
-          <SirtYiginiGrafik baslik="Öne çıkan türler" veriler={veri.tur_dagilimi} />
-          <SirtYiginiGrafik baslik="En çok eseri olan yazarlar" veriler={veri.yazar_dagilimi} />
+        {/* Türler ve Yazarlar Sıralı Listeleri */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
+          <SiraliListe baslik="Öne çıkan türler" veriler={veri.tur_dagilimi} />
+          <SiraliListe baslik="En çok eseri olan yazarlar" veriler={veri.yazar_dagilimi} />
         </div>
 
-        {/* Yayın Dönemleri Alan Grafiği + Puan Histogramı */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr', gap: 16, marginBottom: 16 }}>
-          <AlanGrafik baslik="Yayın dönemleri" veriler={veri.yil_dagilimi} />
-
+        {/* Puan Histogramı ve Diller */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 16, marginBottom: 24 }}>
           <div style={kartStil}>
             <div style={kartBaslik}>Puan dağılımı</div>
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, height: 148, paddingTop: 18 }}>
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, height: 152, paddingTop: 20 }}>
               {veri.puan_histogrami.map((p, i) => {
-                const yuzde = Math.max(5, Math.round((p.sayi / puanMaks) * 100));
-                const renkler = ['#8B7E74', '#9E7B56', '#B88635', '#9A462A', '#2F6E52'];
+                const yuzde = Math.max(4, Math.round((p.sayi / puanMaks) * 100));
+                const zirve = p.sayi === puanMaks && p.sayi > 0;
                 return (
-                  <div key={p.ad} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
-                    <span className="tabular" style={{ fontSize: 11, fontWeight: 600, color: 'var(--ink-primary)' }}>
+                  <div key={p.ad} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+                    <span className="catalog-mono" style={{ fontSize: 12, color: zirve ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
                       {p.sayi > 0 ? p.sayi : ''}
                     </span>
-                    <div style={{ width: '100%', height: 94, display: 'flex', alignItems: 'flex-end' }}>
+                    <div style={{ width: '100%', height: 96, display: 'flex', alignItems: 'flex-end' }}>
                       <div
                         className="stats-bar-grow"
                         style={{
                           width: '100%', height: `${yuzde}%`,
-                          background: renkler[i],
-                          borderRadius: '4px 4px 1px 1px',
-                          boxShadow: 'inset 0 2px 3px rgba(255,255,255,0.18)',
-                          '--bar-delay': `${i * 55}ms`,
+                          background: zirve ? 'var(--brand-accent)' : 'var(--line-strong)',
+                          borderRadius: '4px 4px 0 0',
+                          '--bar-delay': `${i * 45}ms`,
                         } as React.CSSProperties}
                       />
                     </div>
-                    <span className="tabular" style={{ fontSize: 10.5, color: 'var(--ink-muted)' }}>{p.ad}</span>
+                    <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{p.ad}</span>
                   </div>
                 );
               })}
             </div>
           </div>
+
+          <div style={kartStil}>
+            <div style={kartBaslik}>Diller</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {veri.dil_dagilimi.map((d) => (
+                <div
+                  key={d.ad}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '8px 0',
+                    borderBottom: '1px solid var(--line-subtle)',
+                    fontSize: 13,
+                  }}
+                >
+                  <span style={{ color: 'var(--ink-secondary)' }}>{d.ad}</span>
+                  <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-primary)' }}>
+                    {d.sayi.toLocaleString('tr-TR')}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Gerçek Kapaklı Vitrinler */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 24 }}>
           <KapakVitrini
             baslik="Kütüphanenin zirvesi"
             kitaplar={veri.en_yuksek_puanlilar}
@@ -429,56 +447,52 @@ export default function StatsHub() {
           <KapakVitrini
             baslik="En kalın ciltler"
             kitaplar={veri.en_kalin_kitaplar}
-            rozetFn={(k) => k.sayfa_sayisi ? `${k.sayfa_sayisi} s.` : '—'}
+            rozetFn={(k) => k.sayfa_sayisi ? `${k.sayfa_sayisi} s` : '—'}
             onAc={tamDetayAc}
           />
         </div>
 
-        {/* Yayınevleri ve Diller */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 16 }}>
-          <SirtYiginiGrafik baslik="Yayınevleri" veriler={veri.yayinevi_dagilimi} />
-          <div style={kartStil}>
-            <div style={kartBaslik}>Diller</div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {veri.dil_dagilimi.map((d, i) => (
-                <div
-                  key={d.ad}
-                  style={{
-                    padding: '10px 14px',
-                    borderRadius: 'var(--radius-control)',
-                    background: 'var(--surface-elevated)',
-                    borderLeft: `3px solid ${CILT_RENKLERI[i % CILT_RENKLERI.length]}`,
-                    minWidth: 112,
-                  }}
-                >
-                  <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{d.ad}</div>
-                  <div className="tabular display-font" style={{ fontSize: 19, fontWeight: 600, color: 'var(--ink-primary)' }}>
-                    {d.sayi.toLocaleString('tr-TR')}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        {/* Yayınevleri */}
+        <SiraliListe baslik="Yayınevleri" veriler={veri.yayinevi_dagilimi} />
       </div>
     </div>
   );
 }
 
-function MiniStat({ etiket, deger }: { etiket: string; deger: string }) {
+function StatKart({
+  etiket,
+  deger,
+  alt,
+  vurgulu,
+}: {
+  etiket:   string;
+  deger:    string;
+  alt:      string;
+  vurgulu?: boolean;
+}) {
   return (
     <div style={{
-      background: 'var(--surface-elevated)',
-      borderRadius: 'var(--radius-control)',
-      padding: '10px 12px',
+      background: 'var(--surface-inspector)',
+      border: '1px solid var(--line-subtle)',
+      borderRadius: 'var(--radius-panel)',
+      padding: 20,
       display: 'flex',
       flexDirection: 'column',
-      justifyContent: 'center',
+      gap: 8,
     }}>
-      <div style={{ fontSize: 11, color: 'var(--ink-muted)', marginBottom: 3 }}>{etiket}</div>
-      <div className="tabular display-font" style={{ fontSize: 20, fontWeight: 600, color: 'var(--ink-primary)' }}>
+      <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{etiket}</div>
+      <div
+        className="catalog-mono"
+        style={{
+          fontSize: 28,
+          lineHeight: 1,
+          fontWeight: 500,
+          color: vurgulu ? 'var(--brand-accent)' : 'var(--ink-primary)',
+        }}
+      >
         {deger}
       </div>
+      <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{alt}</div>
     </div>
   );
 }
@@ -487,12 +501,12 @@ const kartStil: React.CSSProperties = {
   background: 'var(--surface-inspector)',
   border: '1px solid var(--line-subtle)',
   borderRadius: 'var(--radius-panel)',
-  padding: 18,
+  padding: 20,
 };
 
 const kartBaslik: React.CSSProperties = {
-  fontSize: 13.5,
-  fontWeight: 600,
+  fontSize: 14,
+  fontWeight: 500,
   color: 'var(--ink-primary)',
-  marginBottom: 14,
+  marginBottom: 16,
 };

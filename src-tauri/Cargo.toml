@@ -1,6 +1,6 @@
 [package]
 name = "ekdg-kitaplik"
-version = "1.0.0"
+version = "1.0.1"
 description = "EKDG Libris — modüler yerel e-kitap kitaplığı"
 authors = ["EKDG"]
 edition = "2021"

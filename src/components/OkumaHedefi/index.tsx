@@ -72,25 +72,26 @@ export default function OkumaHedefi() {
   const maksAy = Math.max(1, ...(veri?.aylik_dagilim ?? [1]));
 
   return (
-    <div style={{ padding: '26px 34px', overflowY: 'auto', height: '100%' }}>
-      <div style={{ maxWidth: 940 }}>
+    <div style={{ padding: '24px 32px', overflowY: 'auto', height: '100%' }}>
+      <div style={{ maxWidth: 960 }}>
         {/* Üst başlık ve Goodreads içe aktarma */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 20 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <h1 className="display-font" style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>
+            <h1 className="display-font" style={{ margin: 0, fontSize: 28, fontWeight: 500, lineHeight: 1.15 }}>
               Okuma hedefi
             </h1>
             <div style={{
+              height: 32,
               display: 'inline-flex', alignItems: 'center', gap: 4,
               background: 'var(--surface-elevated)', border: '1px solid var(--line-subtle)',
-              borderRadius: 'var(--radius-control)', padding: '2px 4px',
+              borderRadius: 'var(--radius-control)', padding: '0 4px',
             }}>
               <button type="button" onClick={() => setYil((y) => y - 1)} style={yilBtn}>
-                <ChevronLeft size={14} />
+                <ChevronLeft size={16} strokeWidth={1.5} />
               </button>
-              <span className="tabular" style={{ fontSize: 13, fontWeight: 600, padding: '0 6px' }}>{yil}</span>
+              <span className="catalog-mono" style={{ fontSize: 13, fontWeight: 500, padding: '0 8px' }}>{yil}</span>
               <button type="button" onClick={() => setYil((y) => y + 1)} style={yilBtn}>
-                <ChevronRight size={14} />
+                <ChevronRight size={16} strokeWidth={1.5} />
               </button>
             </div>
           </div>
@@ -99,23 +100,26 @@ export default function OkumaHedefi() {
             type="button"
             disabled={aktariliyor}
             onClick={goodreadsAktar}
+            className="ekdg-control"
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: 7,
-              padding: '7px 14px', fontSize: 12.5, fontWeight: 500,
-              background: 'var(--surface-inspector)', color: 'var(--ink-primary)',
-              border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-control)',
+              height: 32,
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '0 12px', fontSize: 13, fontWeight: 500,
+              background: 'var(--surface-elevated)', color: 'var(--ink-primary)',
+              border: '1px solid var(--line-subtle)', borderRadius: 'var(--radius-control)',
               cursor: aktariliyor ? 'wait' : 'pointer',
             }}
           >
-            <Upload size={13} />
-            {aktariliyor ? 'Aktarılıyor…' : 'Goodreads CSV içe aktar'}
+            <Upload size={16} strokeWidth={1.5} color="var(--ink-muted)" />
+            {aktariliyor ? 'Aktarılıyor' : 'Goodreads CSV içe aktar'}
           </button>
         </div>
 
         {mesaj && (
           <div style={{
-            marginBottom: 16, padding: '9px 13px', borderRadius: 'var(--radius-control)',
-            background: 'var(--surface-active)', color: 'var(--brand-accent)', fontSize: 12.5, fontWeight: 500,
+            marginBottom: 16, padding: '8px 12px', borderRadius: 'var(--radius-control)',
+            background: 'var(--surface-elevated)', border: '1px solid var(--line-subtle)',
+            color: 'var(--ink-primary)', fontSize: 13, fontWeight: 400,
           }}>
             {mesaj}
           </div>
@@ -123,30 +127,31 @@ export default function OkumaHedefi() {
 
         {/* Ana hedef kartı */}
         <div style={{
-          display: 'grid', gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr)', gap: 16, marginBottom: 18,
+          display: 'grid', gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr)', gap: 16, marginBottom: 20,
         }}>
           <div style={kartStil}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Target size={16} color="var(--brand-accent)" />
-                <span style={{ fontSize: 14, fontWeight: 600 }}>{yil} okuma hedefi</span>
+                <Target size={16} strokeWidth={1.5} color="var(--ink-muted)" />
+                <span style={{ fontSize: 14, fontWeight: 500 }}>{yil} okuma hedefi</span>
               </div>
-              <span className="tabular" style={{ fontSize: 13, fontWeight: 600, color: 'var(--brand-accent)' }}>
+              <span className="catalog-mono" style={{ fontSize: 13, fontWeight: 500, color: 'var(--brand-accent)' }}>
                 %{yuzde}
               </span>
             </div>
 
-            <div className="tabular display-font" style={{ fontSize: 30, fontWeight: 600, marginBottom: 8 }}>
+            <div className="catalog-mono" style={{ fontSize: 32, fontWeight: 500, lineHeight: 1, marginBottom: 12 }}>
               {veri?.okunan_yil ?? 0}{' '}
               <span style={{ fontSize: 16, color: 'var(--ink-muted)', fontWeight: 400 }}>
-                / {veri?.hedef_kitap ?? 24} kitap
+                / {veri?.hedef_kitap ?? 24} cilt
               </span>
             </div>
 
-            <div style={{ height: 8, borderRadius: 99, background: 'var(--surface-elevated)', overflow: 'hidden', marginBottom: 16 }}>
+            <div style={{ height: 6, borderRadius: 4, background: 'var(--surface-elevated)', overflow: 'hidden', marginBottom: 16 }}>
               <div style={{
-                height: '100%', width: `${yuzde}%`, background: 'var(--brand-accent)',
-                borderRadius: 99, transition: 'width 240ms ease',
+                height: '100%', width: '100%', background: 'var(--brand-accent)',
+                transform: `scaleX(${yuzde / 100})`, transformOrigin: 'left center',
+                transition: 'transform 220ms var(--yay-egri)',
               }} />
             </div>
 

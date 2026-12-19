@@ -30,7 +30,8 @@ const GORUNUM_SECMELERI: {
 ];
 
 const selectStyle: React.CSSProperties = {
-  padding: '4px 8px',
+  height: 32,
+  padding: '0 8px',
   fontSize: 12,
   background: 'var(--surface-elevated)',
   color: 'var(--ink-primary)',
@@ -135,13 +136,13 @@ export default function ViewToolbar({ oneriler = [], onOneriDegisti, onKapakSec,
         alignItems: 'center',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
-        gap: 10,
+        gap: 12,
         flexShrink: 0,
         background: 'var(--surface-bg)',
       }}>
         {/* Sol: Görünüm Seçici + Filtreler */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <div ref={lensTrackRef} className="lens-track">
+          <div ref={lensTrackRef} className="lens-track" style={{ height: 32 }}>
             {lens.ready && (
               <div
                 className="lens-thumb"
@@ -162,10 +163,11 @@ export default function ViewToolbar({ oneriler = [], onOneriDegisti, onKapakSec,
                   title={label}
                   className="lens-item"
                   style={{
-                    display: 'flex', alignItems: 'center', gap: 5,
-                    padding: '4px 9px',
+                    height: 26,
+                    display: 'inline-flex', alignItems: 'center', gap: 6,
+                    padding: '0 10px',
                     fontSize: 12,
-                    fontWeight: aktif ? 600 : 400,
+                    fontWeight: aktif ? 500 : 400,
                     background: 'transparent',
                     color: aktif ? 'var(--ink-primary)' : 'var(--ink-muted)',
                     border: 'none',
@@ -173,14 +175,14 @@ export default function ViewToolbar({ oneriler = [], onOneriDegisti, onKapakSec,
                     cursor: 'pointer',
                   }}
                 >
-                  <Icon size={13} strokeWidth={1.6} />
+                  <Icon size={16} strokeWidth={1.5} />
                   <span>{label}</span>
                 </button>
               );
             })}
           </div>
 
-          <div style={{ width: 1, height: 18, background: 'var(--line-subtle)' }} />
+          <div style={{ width: 1, height: 16, background: 'var(--line-subtle)' }} />
 
           <select
             value={aktifFiltre.dosya_turu ?? ''}
@@ -240,22 +242,24 @@ export default function ViewToolbar({ oneriler = [], onOneriDegisti, onKapakSec,
             <button
               type="button"
               onClick={() => setOneriAcik(true)}
+              className="ekdg-control"
               style={{
+                height: 32,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 5,
-                padding: '4px 9px',
+                gap: 6,
+                padding: '0 10px',
                 fontSize: 12,
                 fontWeight: 500,
-                background: 'var(--surface-active)',
+                background: 'var(--surface-elevated)',
                 color: 'var(--brand-accent)',
-                border: '1px solid var(--line-subtle)',
+                border: '1px solid var(--line-strong)',
                 borderRadius: 'var(--radius-control)',
                 cursor: 'pointer',
               }}
             >
-              <GitMerge size={12} strokeWidth={1.7} />
-              <span className="tabular">{oneriler.length} olası eşleşme</span>
+              <GitMerge size={16} strokeWidth={1.5} />
+              <span className="catalog-mono">{oneriler.length}</span>
             </button>
           )}
 
@@ -263,21 +267,23 @@ export default function ViewToolbar({ oneriler = [], onOneriDegisti, onKapakSec,
             type="button"
             onClick={() => birlesikModSec(!birlesikMod)}
             title={birlesikMod ? 'Aynı kitabın EPUB, PDF ve Matbu sürümleri birleşik' : 'Tüm biçimler ayrı gösteriliyor'}
+            className="ekdg-control"
             style={{
+              height: 32,
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 5,
-              padding: '4px 9px',
+              gap: 6,
+              padding: '0 10px',
               fontSize: 12,
-              background: birlesikMod ? 'var(--surface-active)' : 'var(--surface-elevated)',
-              color: birlesikMod ? 'var(--brand-accent)' : 'var(--ink-secondary)',
-              border: '1px solid var(--line-subtle)',
+              background: birlesikMod ? 'var(--surface-inspector)' : 'var(--surface-elevated)',
+              color: birlesikMod ? 'var(--ink-primary)' : 'var(--ink-muted)',
+              border: `1px solid ${birlesikMod ? 'var(--line-strong)' : 'var(--line-subtle)'}`,
               borderRadius: 'var(--radius-control)',
               cursor: 'pointer',
-              fontWeight: birlesikMod ? 600 : 400,
+              fontWeight: birlesikMod ? 500 : 400,
             }}
           >
-            <Layers size={12} strokeWidth={1.7} />
+            <Layers size={16} strokeWidth={1.5} color="var(--ink-muted)" />
             {birlesikMod ? 'Birleşik' : 'Ayrı'}
           </button>
 
@@ -302,36 +308,40 @@ export default function ViewToolbar({ oneriler = [], onOneriDegisti, onKapakSec,
             type="button"
             onClick={kapaklaIndir}
             title="Eksik kapakları indir"
+            className="ekdg-control"
             style={toolBtnStyle}
           >
-            <ImageDown size={14} strokeWidth={1.6} />
+            <ImageDown size={16} strokeWidth={1.5} />
           </button>
 
           <button
             type="button"
             onClick={metaGuncelle}
             title="Meta veriyi yenile"
+            className="ekdg-control"
             style={toolBtnStyle}
           >
-            <RefreshCw size={14} strokeWidth={1.6} />
+            <RefreshCw size={16} strokeWidth={1.5} />
           </button>
 
           <button
             type="button"
             onClick={() => setEksikAcik(true)}
             title="Eksik meta raporu ve sıralı tamamlama"
+            className="ekdg-control"
             style={toolBtnStyle}
           >
-            <ClipboardCheck size={14} strokeWidth={1.6} />
+            <ClipboardCheck size={16} strokeWidth={1.5} />
           </button>
 
           <button
             type="button"
             onClick={() => setExportAcik(true)}
             title="Dışa aktar ve CSV meta paylaşımı"
+            className="ekdg-control"
             style={toolBtnStyle}
           >
-            <Download size={14} strokeWidth={1.6} />
+            <Download size={16} strokeWidth={1.5} />
           </button>
         </div>
       </div>
@@ -478,13 +488,13 @@ export default function ViewToolbar({ oneriler = [], onOneriDegisti, onKapakSec,
 }
 
 const toolBtnStyle: React.CSSProperties = {
-  width: 30,
-  height: 28,
+  width: 32,
+  height: 32,
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  background: 'transparent',
-  color: 'var(--ink-secondary)',
+  background: 'var(--surface-elevated)',
+  color: 'var(--ink-muted)',
   border: '1px solid var(--line-subtle)',
   borderRadius: 'var(--radius-control)',
   cursor: 'pointer',

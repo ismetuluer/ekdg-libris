@@ -120,122 +120,143 @@ export default function Sidebar() {
 
   const satirStili = (aktif: boolean): React.CSSProperties => ({
     width: '100%',
+    height: 32,
     display: 'flex',
     alignItems: 'center',
     justifyContent: sidebarDar ? 'center' : 'space-between',
     gap: 8,
-    padding: sidebarDar ? '8px 0' : '7px 10px',
-    border: 'none',
+    padding: sidebarDar ? 0 : '0 8px',
+    border: aktif ? '1px solid var(--line-subtle)' : '1px solid transparent',
     borderRadius: 'var(--radius-control)',
-    background: aktif ? 'var(--surface-active)' : 'transparent',
-    color: aktif ? 'var(--brand-accent)' : 'var(--ink-secondary)',
+    background: aktif ? 'var(--surface-inspector)' : 'transparent',
+    color: aktif ? 'var(--ink-primary)' : 'var(--ink-secondary)',
     fontSize: 13,
-    fontWeight: aktif ? 600 : 400,
+    fontWeight: aktif ? 500 : 400,
     cursor: 'pointer',
     textAlign: 'left',
-    transition: 'background-color 140ms, color 140ms',
+    transition: 'background-color 140ms var(--yay-egri), color 140ms var(--yay-egri)',
   });
+
+  const ikonKutu: React.CSSProperties = {
+    width: 16,
+    height: 16,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    color: 'var(--ink-muted)',
+  };
 
   return (
     <aside style={{
-      width: sidebarDar ? 56 : 216,
+      width: sidebarDar ? 56 : 240,
       flexShrink: 0,
       background: 'var(--surface-sidebar)',
       borderRight: '1px solid var(--line-subtle)',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'space-between',
-      transition: 'width 160ms cubic-bezier(0.22, 1, 0.36, 1)',
       overflow: 'hidden',
     }}>
-      <div style={{ padding: sidebarDar ? '12px 6px' : '12px 10px', overflowY: 'auto', flex: 1 }}>
+      <div style={{ padding: sidebarDar ? '16px 8px' : '16px 12px', overflowY: 'auto', flex: 1 }}>
         {/* Kütüphane grubu */}
         {!sidebarDar && (
-          <div style={{ padding: '4px 10px 6px', fontSize: 11.5, fontWeight: 500, color: 'var(--ink-muted)' }}>
+          <div style={{ padding: '0 8px 8px', fontSize: 12, fontWeight: 400, color: 'var(--ink-muted)' }}>
             Kütüphane
           </div>
         )}
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <button
+            type="button"
             onClick={() => kutuphaneSec('tumu')}
             title="Tüm raflar"
             style={satirStili(seciliKutuphane === 'tumu')}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
-              <Library size={15} strokeWidth={1.6} />
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+              <span style={{ ...ikonKutu, color: seciliKutuphane === 'tumu' ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
+                <Library size={16} strokeWidth={1.5} />
+              </span>
               {!sidebarDar && <span>Tüm raflar</span>}
             </span>
             {!sidebarDar && (
-              <span className="tabular" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+              <span className="catalog-mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
                 {genelToplamSayi.toLocaleString('tr-TR')}
               </span>
             )}
           </button>
 
           <button
+            type="button"
             onClick={() => kutuphaneSec('okunacak')}
             title="Okunacaklar"
             style={satirStili(seciliKutuphane === 'okunacak')}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <BookOpen size={15} strokeWidth={1.6} />
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ ...ikonKutu, color: seciliKutuphane === 'okunacak' ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
+                <BookOpen size={16} strokeWidth={1.5} />
+              </span>
               {!sidebarDar && <span>Okunacaklar</span>}
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => kutuphaneSec('okundu')}
             title="Okunanlar"
             style={satirStili(seciliKutuphane === 'okundu')}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <CheckCircle2 size={15} strokeWidth={1.6} />
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ ...ikonKutu, color: seciliKutuphane === 'okundu' ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
+                <CheckCircle2 size={16} strokeWidth={1.5} />
+              </span>
               {!sidebarDar && <span>Okunanlar</span>}
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => kutuphaneSec('secki')}
             title="Seçkiler"
             style={satirStili(seciliKutuphane === 'secki')}
           >
-            <span style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-              <Star size={15} strokeWidth={1.6} />
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ ...ikonKutu, color: seciliKutuphane === 'secki' ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
+                <Star size={16} strokeWidth={1.5} />
+              </span>
               {!sidebarDar && <span>Seçkiler</span>}
             </span>
           </button>
         </nav>
 
-        {/* Sanal kitaplıklar (Kayıtlı filtreler) */}
+        {/* Sanal kitaplıklar */}
         {!sidebarDar && (sanalKitapliklar.length > 0 || filtreAktifMi) && (
-          <div style={{ marginTop: 18 }}>
+          <div style={{ marginTop: 24 }}>
             <div style={{
-              padding: '4px 10px 6px',
+              padding: '0 8px 8px',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             }}>
-              <span style={{ fontSize: 11.5, fontWeight: 500, color: 'var(--ink-muted)' }}>
+              <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--ink-muted)' }}>
                 Sanal kitaplıklar
               </span>
               {filtreAktifMi && (
                 <button
                   type="button"
                   onClick={() => setYeniSanalAcik((v) => !v)}
-                  title="Mevcut filtre ve aramayı sanal kitaplık olarak kaydet"
+                  title="Mevcut filtreyi sanal kitaplık olarak kaydet"
                   style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 3,
-                    padding: '2px 6px', fontSize: 11, fontWeight: 500,
+                    display: 'inline-flex', alignItems: 'center', gap: 4,
+                    padding: '2px 6px', fontSize: 12, fontWeight: 500,
                     background: 'transparent', color: 'var(--brand-accent)',
-                    border: '1px solid var(--line-subtle)', borderRadius: 'var(--radius-control)',
-                    cursor: 'pointer',
+                    border: 'none', borderRadius: 'var(--radius-chip)', cursor: 'pointer',
                   }}
                 >
-                  <Plus size={11} /> Kaydet
+                  <Plus size={12} strokeWidth={1.5} /> Kaydet
                 </button>
               )}
             </div>
 
             {yeniSanalAcik && (
-              <div style={{ padding: '0 8px 8px', display: 'flex', gap: 4 }}>
+              <div style={{ padding: '0 4px 8px', display: 'flex', gap: 4 }}>
                 <input
                   value={yeniSanalAd}
                   onChange={(e) => setYeniSanalAd(e.target.value)}
@@ -243,12 +264,12 @@ export default function Sidebar() {
                     if (e.key === 'Enter') sanalKaydet();
                     if (e.key === 'Escape') setYeniSanalAcik(false);
                   }}
-                  placeholder="Raf adı…"
+                  placeholder="Raf adı"
                   autoFocus
                   style={{
-                    flex: 1, minWidth: 0, padding: '4px 7px', fontSize: 12,
-                    background: 'var(--surface-elevated)', color: 'var(--ink-primary)',
-                    border: '1px solid var(--brand-accent)', borderRadius: 'var(--radius-control)',
+                    flex: 1, minWidth: 0, height: 32, padding: '0 8px', fontSize: 13,
+                    background: 'var(--surface-inspector)', color: 'var(--ink-primary)',
+                    border: '1px solid var(--line-strong)', borderRadius: 'var(--radius-control)',
                     outline: 'none',
                   }}
                 />
@@ -256,7 +277,7 @@ export default function Sidebar() {
                   type="button"
                   onClick={sanalKaydet}
                   style={{
-                    padding: '4px 8px', fontSize: 11.5, fontWeight: 500,
+                    height: 32, padding: '0 10px', fontSize: 12, fontWeight: 500,
                     background: 'var(--brand-accent)', color: 'var(--brand-accent-ink)',
                     border: 'none', borderRadius: 'var(--radius-control)', cursor: 'pointer',
                   }}
@@ -266,7 +287,7 @@ export default function Sidebar() {
               </div>
             )}
 
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <nav style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {sanalKitapliklar.map((sk) => {
                 const aktif = kutuphaneModunda && aktifSanalId === sk.id;
                 return (
@@ -277,8 +298,10 @@ export default function Sidebar() {
                     title={sk.ad}
                     style={satirStili(aktif)}
                   >
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
-                      <Bookmark size={14} strokeWidth={1.6} />
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                      <span style={ikonKutu}>
+                        <Bookmark size={16} strokeWidth={1.5} />
+                      </span>
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {sk.ad}
                       </span>
@@ -295,10 +318,10 @@ export default function Sidebar() {
                       title="Sanal kitaplığı sil"
                       style={{
                         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                        padding: 2, color: 'var(--ink-muted)', opacity: 0.7,
+                        padding: 2, color: 'var(--ink-muted)',
                       }}
                     >
-                      <X size={12} />
+                      <X size={14} strokeWidth={1.5} />
                     </span>
                   </button>
                 );
@@ -307,15 +330,15 @@ export default function Sidebar() {
           </div>
         )}
 
-        {/* Modüller grubu (SDK Yuvası) */}
+        {/* Modüller grubu */}
         {modulOgeleri.length > 0 && (
-          <div style={{ marginTop: 22 }}>
+          <div style={{ marginTop: 24 }}>
             {!sidebarDar && (
-              <div style={{ padding: '4px 10px 6px', fontSize: 11.5, fontWeight: 500, color: 'var(--ink-muted)' }}>
+              <div style={{ padding: '0 8px 8px', fontSize: 12, fontWeight: 400, color: 'var(--ink-muted)' }}>
                 Modüller
               </div>
             )}
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <nav style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {modulOgeleri.map((oge) => {
                 const hedef = `modul:${oge.id}` as const;
                 const aktif = aktifGorunum === hedef;
@@ -323,12 +346,15 @@ export default function Sidebar() {
                 return (
                   <button
                     key={oge.id}
+                    type="button"
                     onClick={() => gorunumDegistir(hedef)}
                     title={oge.label}
                     style={satirStili(aktif)}
                   >
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
-                      <Icon size={15} strokeWidth={1.6} />
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                      <span style={{ ...ikonKutu, color: aktif ? 'var(--ink-primary)' : 'var(--ink-muted)' }}>
+                        <Icon size={16} strokeWidth={1.5} />
+                      </span>
                       {!sidebarDar && (
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {oge.label}
@@ -336,7 +362,7 @@ export default function Sidebar() {
                       )}
                     </span>
                     {!sidebarDar && oge.bagli && (
-                      <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--status-ok)', flexShrink: 0 }} />
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--status-ok)', flexShrink: 0 }} />
                     )}
                   </button>
                 );
@@ -348,46 +374,54 @@ export default function Sidebar() {
 
       {/* Alt Sistem Bağlantıları */}
       <div style={{
-        padding: sidebarDar ? '10px 6px' : '10px',
+        padding: sidebarDar ? '12px 8px' : '12px',
         borderTop: '1px solid var(--line-subtle)',
         display: 'flex',
         flexDirection: 'column',
-        gap: 2,
+        gap: 4,
       }}>
         <button
+          type="button"
           onClick={() => gorunumDegistir('eklentiler')}
           title="Eklentiler ve temalar"
           style={satirStili(aktifGorunum === 'eklentiler')}
         >
-          <span style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-            <Puzzle size={15} strokeWidth={1.6} />
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={ikonKutu}>
+              <Puzzle size={16} strokeWidth={1.5} />
+            </span>
             {!sidebarDar && <span>Eklentiler ve temalar</span>}
           </span>
         </button>
 
         <button
+          type="button"
           onClick={() => gorunumDegistir('ayarlar')}
           title="Ayarlar"
           style={satirStili(aktifGorunum === 'ayarlar')}
         >
-          <span style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-            <Settings size={15} strokeWidth={1.6} />
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={ikonKutu}>
+              <Settings size={16} strokeWidth={1.5} />
+            </span>
             {!sidebarDar && <span>Ayarlar</span>}
           </span>
         </button>
 
         <button
+          type="button"
           onClick={sidebarToggle}
           title={sidebarDar ? 'Menüyü genişlet' : 'Menüyü daralt'}
           style={{
             ...satirStili(false),
             marginTop: 4,
             color: 'var(--ink-muted)',
-            fontSize: 12,
           }}
         >
-          <span style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-            {sidebarDar ? <PanelLeftOpen size={15} strokeWidth={1.6} /> : <PanelLeftClose size={15} strokeWidth={1.6} />}
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={ikonKutu}>
+              {sidebarDar ? <PanelLeftOpen size={16} strokeWidth={1.5} /> : <PanelLeftClose size={16} strokeWidth={1.5} />}
+            </span>
             {!sidebarDar && <span>Menüyü daralt</span>}
           </span>
         </button>

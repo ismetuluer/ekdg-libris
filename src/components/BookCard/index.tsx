@@ -54,7 +54,7 @@ export default function BookCard({
         cursor: 'pointer',
         userSelect: 'none',
         transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
-        transform: uzerinde ? 'translateY(-4px)' : 'translateY(0)',
+        transform: uzerinde ? 'translateY(-2px)' : 'translateY(0)',
       }}
       onMouseEnter={() => setUzerinde(true)}
       onMouseLeave={() => setUzerinde(false)}
@@ -64,16 +64,13 @@ export default function BookCard({
         position: 'relative',
         width: genislikPx,
         height: yukseklik,
-        borderRadius: '2px 6px 6px 2px',
+        borderRadius: '2px 8px 8px 2px',
         overflow: 'hidden',
         background: palet.bg,
         color: palet.ink,
         outline: secili ? '2px solid var(--brand-accent)' : '1px solid var(--line-subtle)',
         outlineOffset: secili ? 2 : 0,
-        boxShadow: uzerinde
-          ? 'inset 5px 0 10px rgba(0,0,0,0.22), 0 10px 22px rgba(0,0,0,0.20)'
-          : 'inset 5px 0 10px rgba(0,0,0,0.22), 0 5px 12px rgba(0,0,0,0.13)',
-        transition: 'box-shadow 160ms ease',
+        boxShadow: 'inset 4px 0 8px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.12)',
       }}>
         {kitap.kapakDosya ? (
           <img
@@ -99,9 +96,9 @@ export default function BookCard({
                 {kitap.baslik}
               </div>
             </div>
-            <div className="tabular" style={{ fontSize: 10, opacity: 0.72, display: 'flex', justifyContent: 'space-between' }}>
+            <div className="catalog-mono" style={{ fontSize: 11, opacity: 0.78, display: 'flex', justifyContent: 'space-between' }}>
               <span>{kitap.dosyaTuru === 'basili' ? 'Matbu' : kitap.dosyaTuru.toUpperCase()}</span>
-              <span>{kitap.sayfa_sayisi ? `${kitap.sayfa_sayisi} s.` : ''}</span>
+              <span>{kitap.sayfa_sayisi ? `${kitap.sayfa_sayisi} s` : ''}</span>
             </div>
           </div>
         )}
@@ -129,13 +126,13 @@ export default function BookCard({
                 onClick={(e) => { e.stopPropagation(); onFavoriToggle(); }}
                 title={kitap.favori ? 'Seçkiden çıkar' : 'Seçkiye ekle'}
                 style={{
-                  width: 22, height: 22, borderRadius: '50%',
-                  background: kitap.favori ? 'var(--brand-accent)' : 'rgba(20,18,16,0.68)',
+                  width: 24, height: 24, borderRadius: 'var(--radius-chip)',
+                  background: kitap.favori ? 'var(--brand-accent)' : 'rgba(20,18,16,0.72)',
                   color: '#FAF7F1', border: 'none', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}
               >
-                <Heart size={11} fill={kitap.favori ? 'currentColor' : 'none'} strokeWidth={1.8} />
+                <Heart size={12} fill={kitap.favori ? 'currentColor' : 'none'} strokeWidth={1.5} />
               </button>
             )}
             {(uzerinde || kitap.okundu) && (
@@ -144,13 +141,13 @@ export default function BookCard({
                 onClick={(e) => { e.stopPropagation(); onOkunduToggle(); }}
                 title={kitap.okundu ? 'Okunmadı işaretle' : 'Okundu işaretle'}
                 style={{
-                  width: 22, height: 22, borderRadius: '50%',
-                  background: kitap.okundu ? 'var(--status-ok)' : 'rgba(20,18,16,0.68)',
+                  width: 24, height: 24, borderRadius: 'var(--radius-chip)',
+                  background: kitap.okundu ? 'var(--status-ok)' : 'rgba(20,18,16,0.72)',
                   color: '#FAF7F1', border: 'none', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}
               >
-                <Check size={11} strokeWidth={2.2} />
+                <Check size={12} strokeWidth={1.5} />
               </button>
             )}
           </div>
@@ -158,12 +155,12 @@ export default function BookCard({
       </div>
 
       {/* Alt metin */}
-      <div style={{ paddingTop: 7 }}>
+      <div style={{ paddingTop: 8 }}>
         <div style={{
-          fontSize: 12.5,
-          fontWeight: 600,
+          fontSize: 13,
+          fontWeight: 500,
           color: 'var(--ink-primary)',
-          lineHeight: 1.3,
+          lineHeight: 1.35,
           display: '-webkit-box',
           WebkitLineClamp: 2,
           WebkitBoxOrient: 'vertical',
@@ -172,9 +169,9 @@ export default function BookCard({
           {kitap.baslik}
         </div>
         <div style={{
-          fontSize: 11,
+          fontSize: 12,
           color: 'var(--ink-muted)',
-          marginTop: 2,
+          marginTop: 4,
           overflow: 'hidden',
           whiteSpace: 'nowrap',
           textOverflow: 'ellipsis',

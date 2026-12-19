@@ -1,12 +1,12 @@
-/* EKDG Libris mikro animasyonları — fizik tabanlı yay eğrisi (Meetin ilhamlı) */
+/* EKDG Libris hareket dili — tek eğri, yalnızca transform/opacity/renk geçişleri */
 
 :root {
   --yay-egri: cubic-bezier(0.22, 1, 0.36, 1);
-  --yay-sure: 420ms;
-  --yay-sure-kisa: 220ms;
+  --yay-sure: 320ms;
+  --yay-sure-kisa: 160ms;
 }
 
-/* Odometer: her rakam 0-9 şeridinde dikey yaylı kayar */
+/* Odometer: rakam değişikliğinde yumuşak dikey geçiş */
 .odometer {
   position: relative;
   display: inline-flex;
@@ -39,14 +39,14 @@
   justify-content: center;
 }
 
-/* CopyMorph: kopyala simgesi yaylı şekilde onay tikine dönüşür */
+/* CopyMorph: kopyala simgesinden onaya geçiş */
 .copy-morph {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--copy-morph-size, 14px);
-  height: var(--copy-morph-size, 14px);
+  width: var(--copy-morph-size, 16px);
+  height: var(--copy-morph-size, 16px);
 }
 
 .copy-morph > .cm-icon {
@@ -63,7 +63,7 @@
 .copy-morph > .cm-check,
 .copy-morph.is-done > .cm-copy {
   opacity: 0;
-  transform: scale(0.45);
+  transform: scale(0.75);
 }
 
 .copy-morph.is-done > .cm-check {
@@ -72,60 +72,33 @@
   color: var(--status-ok);
 }
 
-/* SavedPill: kayıt başarılı olunca yaylı büyüyüp tiki hafifçe sallar */
+/* SavedPill: sakin kayıt onayı (sallanma yok) */
 .saved-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px 3px 7px;
-  border-radius: 999px;
-  border: 1px solid var(--status-ok);
-  background: color-mix(in srgb, var(--status-ok) 14%, transparent);
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--line-subtle);
+  background: var(--surface-elevated);
   color: var(--status-ok);
-  font-size: 11.5px;
-  font-weight: 600;
-  animation: ekdg-tada-pop var(--yay-sure) var(--yay-egri) both;
+  font-size: 12px;
+  font-weight: 500;
+  animation: ekdg-fade-rise 180ms var(--yay-egri) both;
 }
 
-.saved-pill > svg {
-  animation: ekdg-tada-wiggle calc(var(--yay-sure) * 1.6) linear both;
-}
-
-@keyframes ekdg-tada-pop {
+@keyframes ekdg-fade-rise {
   from {
     opacity: 0;
-    transform: scale(0.6);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
-@keyframes ekdg-tada-wiggle {
-  0%, 100% { transform: rotate(0deg); }
-  20%      { transform: rotate(-14deg); }
-  40%      { transform: rotate(12deg); }
-  60%      { transform: rotate(-8deg); }
-  80%      { transform: rotate(4deg); }
-}
-
-/* Rubber Search: arama çubuğu odaklanınca yaylı genişler */
-.rubber-search {
-  max-width: 390px;
-  transition:
-    max-width var(--yay-sure) var(--yay-egri),
-    border-color 140ms ease,
-    box-shadow 140ms ease;
-}
-
-.rubber-search:focus-within {
-  max-width: 470px;
-  border-color: var(--brand-accent) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-accent) 18%, transparent);
-}
-
-/* HoldButton: yıkıcı işlemlerde basılı tutarak onay dolumu */
+/* HoldButton: yıkıcı işlemde basılı tutarak dolum (transform: scaleX) */
 .hold-button {
   position: relative;
   overflow: hidden;
@@ -136,7 +109,7 @@
 .hold-button .hold-fill {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--status-danger) 24%, transparent);
+  background: color-mix(in srgb, var(--status-danger) 18%, transparent);
   transform: scaleX(var(--hold, 0));
   transform-origin: left center;
   pointer-events: none;
@@ -147,10 +120,10 @@
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
-/* Stats Bar Grow: grafik çubukları yaylı yükselir */
+/* Stats Bar Grow: çubuklar yüklenirken yükselir (transform: scaleY) */
 .stats-bar-grow {
   transform-origin: bottom center;
   animation: ekdg-bar-grow var(--yay-sure) var(--yay-egri) both;
@@ -162,53 +135,30 @@
   to   { transform: scaleY(1); }
 }
 
-/* Marquee: fareyle dikdörtgen sürükleyerek çoklu seçim çerçevesi */
+/* Marquee: fareyle dikdörtgen çoklu seçim */
 .ekdg-marquee-box {
   position: fixed;
   z-index: 60;
   pointer-events: none;
-  border: 1.5px solid var(--brand-accent);
-  background: color-mix(in srgb, var(--brand-accent) 14%, transparent);
-  border-radius: 4px;
+  border: 1px solid var(--brand-accent);
+  background: var(--surface-active);
+  border-radius: var(--radius-chip);
 }
 
-/* Pointer-Tracking Specular Glass Rim (Cinegy Liquid Glass ilhamlı) */
-.lg-specular {
-  position: relative;
-  overflow: hidden;
+/* Sakin Etkileşimli Kontrol (parlama/gölge yok, yalnızca renk ve hafif basma) */
+.ekdg-control {
   transition:
-    transform 220ms var(--yay-egri),
-    border-color 180ms ease,
-    box-shadow 220ms var(--yay-egri);
+    background-color 140ms var(--yay-egri),
+    border-color 140ms var(--yay-egri),
+    color 140ms var(--yay-egri),
+    transform 120ms var(--yay-egri);
 }
 
-.lg-specular::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 200ms ease;
-  background: radial-gradient(
-    200px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--brand-accent) 20%, rgba(255, 255, 255, 0.35)),
-    transparent 70%
-  );
+.ekdg-control:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
-.lg-specular:hover::before {
-  opacity: 0.45;
-}
-
-.lg-specular:hover {
-  transform: translateY(-1px);
-}
-
-.lg-specular:active {
-  transform: translateY(0) scale(0.985);
-}
-
-/* Sliding Liquid Lens Track (kesintiye uğrayabilir yaylı kayan mercek) */
+/* Kayan Mercek (yalnızca transform ile kayar, düzen titretmez) */
 .lens-track {
   position: relative;
   display: inline-flex;
@@ -227,11 +177,8 @@
   border-radius: calc(var(--radius-control) - 2px);
   background: var(--surface-inspector);
   border: 1px solid var(--line-subtle);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition:
-    transform 300ms var(--yay-egri),
-    width 300ms var(--yay-egri),
-    opacity 160ms ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 220ms var(--yay-egri), opacity 140ms ease;
   pointer-events: none;
   z-index: 0;
 }
@@ -239,109 +186,53 @@
 .lens-item {
   position: relative;
   z-index: 1;
-  transition: color 180ms ease, transform 150ms ease;
+  transition: color 140ms var(--yay-egri), transform 120ms var(--yay-egri);
 }
 
 .lens-item:active {
-  transform: scale(0.96);
+  transform: scale(0.98);
 }
 
-/* GlassActionButton Droplet Merge (Otomatik Güncelleme Düğmesi) */
-.merge-wrap {
-  display: inline-flex;
-  align-items: center;
-  transition: gap 300ms var(--yay-egri);
-}
-
-.merge-wrap.separated {
-  gap: 5px;
-}
-
-.merge-wrap.merged {
-  gap: 0px;
-}
-
-.merge-droplet {
-  transition:
-    transform 300ms var(--yay-egri),
-    opacity 200ms ease,
-    width 300ms var(--yay-egri),
-    padding 300ms var(--yay-egri),
-    border-width 200ms ease;
-}
-
-.merge-wrap.merged .merge-droplet {
-  width: 0px !important;
-  opacity: 0;
-  transform: scale(0.5) translateX(-10px);
-  overflow: hidden;
-  border-width: 0 !important;
-  padding: 0 !important;
-}
-
-/* Interruptible Expanding Search & Popovers */
-.interrupt-expand {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transform: translateY(-4px);
-  pointer-events: none;
-  transition:
-    grid-template-rows 250ms var(--yay-egri),
-    opacity 180ms ease,
-    transform 230ms var(--yay-egri);
-}
-
-.interrupt-expand.open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.interrupt-expand > div {
-  min-height: 0;
-  overflow: hidden;
-}
-
+/* Popover ve Açılır Liste (yalnızca opacity + transform) */
 .interrupt-popover {
-  animation: ekdg-popover-in 190ms var(--yay-egri) both;
+  animation: ekdg-popover-in 180ms var(--yay-egri) both;
 }
 
 @keyframes ekdg-popover-in {
   from {
     opacity: 0;
-    transform: translateY(-5px) scale(0.97);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-/* Smooth Morphing Chart Bars */
-.morph-bar {
+.interrupt-dropdown {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
   transition:
-    height 380ms var(--yay-egri),
-    width 380ms var(--yay-egri),
-    background-color 240ms ease,
-    opacity 240ms ease;
+    opacity 160ms var(--yay-egri),
+    transform 180ms var(--yay-egri);
+}
+
+.interrupt-dropdown.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .odometer-strip,
   .copy-morph > .cm-icon,
-  .rubber-search,
-  .lg-specular,
+  .ekdg-control,
   .lens-thumb,
-  .merge-wrap,
-  .merge-droplet,
-  .interrupt-expand,
-  .morph-bar {
+  .interrupt-dropdown {
     transition: none;
   }
   .saved-pill,
-  .saved-pill > svg,
   .stats-bar-grow,
   .interrupt-popover {
     animation: none;
