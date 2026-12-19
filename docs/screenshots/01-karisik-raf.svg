@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;">
+  <defs>
+    <filter id="cardSh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#1c150e" flood-opacity="0.09"/>
+    </filter>
+    <linearGradient id="plank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d5c5af"/>
+      <stop offset="45%" stop-color="#c3ae92"/>
+      <stop offset="100%" stop-color="#a89072"/>
+    </linearGradient>
+    <linearGradient id="spineGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="85%" stop-color="#000000" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Pencere Çerçevesi -->
+  <rect width="1200" height="740" rx="16" fill="#f6f1e8"/>
+  <rect x="0.5" y="0.5" width="1199" height="739" rx="16" fill="none" stroke="#ded5c7"/>
+
+  <!-- Üst Başlık Çubuğu -->
+  <rect x="0" y="0" width="1200" height="52" rx="16" fill="#f6f1e8"/>
+  <rect x="0" y="36" width="1200" height="16" fill="#f6f1e8"/>
+  <line x1="0" y1="52" x2="1200" y2="52" stroke="#e4dbcd"/>
+
+  <!-- Mimari Sırtlar Logosu -->
+  <rect x="18" y="13" width="26" height="26" rx="6" fill="#efe7da" stroke="#d8cdbc"/>
+  <rect x="23" y="18" width="4" height="16" rx="1" fill="#8c4a2b"/>
+  <rect x="29" y="16" width="4" height="18" rx="1" fill="#2d4f43"/>
+  <rect x="35" y="19" width="4" height="15" rx="1" fill="#3a4c6b"/>
+  <text x="53" y="30" fill="#7c7063" font-size="11" font-weight="700" letter-spacing="1">EKDG</text>
+  <text x="90" y="31" fill="#221c16" font-size="17" font-weight="600" font-family="Georgia,serif">Libris</text>
+
+  <!-- Sıvı Arama Kapsülü + Damlacıklar -->
+  <rect x="240" y="11" width="380" height="30" rx="8" fill="#efe9de" stroke="#ddd3c3"/>
+  <circle cx="256" cy="26" r="5" fill="none" stroke="#857869" stroke-width="1.6"/>
+  <line x1="260" y1="30" x2="263" y2="33" stroke="#857869" stroke-width="1.6"/>
+  <text x="272" y="30" fill="#857869" font-size="12.5">Kitap, yazar, ISBN veya tür ara</text>
+  <rect x="572" y="17" width="40" height="18" rx="4" fill="#f6f1e8" stroke="#dcd2c2"/>
+  <text x="592" y="29" text-anchor="middle" fill="#857869" font-size="9.5">Ctrl+F</text>
+  <!-- Katman Damlacıkları -->
+  <circle cx="638" cy="26" r="14" fill="#efe9de" stroke="#ddd3c3"/>
+  <rect x="633" y="21" width="10" height="10" rx="2" fill="none" stroke="#8c4a2b" stroke-width="1.5"/>
+  <circle cx="672" cy="26" r="14" fill="#efe9de" stroke="#ddd3c3"/>
+  <circle cx="672" cy="24" r="3" fill="none" stroke="#8c4a2b" stroke-width="1.5"/>
+  <path d="M667,31 Q672,27 677,31" fill="none" stroke="#8c4a2b" stroke-width="1.5"/>
+
+  <!-- Sağ Üst Araçlar + Güncelleme Düğmesi -->
+  <rect x="756" y="12" width="136" height="28" rx="14" fill="#e9f4ed" stroke="#86c69c"/>
+  <circle cx="771" cy="26" r="3.5" fill="#1e824c"/>
+  <text x="782" y="30" fill="#1e824c" font-size="11.5" font-weight="600">Güncelle · v1.1.0</text>
+  <circle cx="911" cy="26" r="14" fill="#e9f4ed" stroke="#86c69c"/>
+  <path d="M911,21 L911,31 M907,27 L911,31 L915,27" fill="none" stroke="#1e824c" stroke-width="1.7"/>
+
+  <rect x="938" y="12" width="66" height="28" rx="7" fill="transparent" stroke="#d8cebe"/>
+  <text x="971" y="30" text-anchor="middle" fill="#4f453b" font-size="12" font-weight="500">Tara</text>
+  <rect x="1012" y="12" width="82" height="28" rx="7" fill="transparent" stroke="#d8cebe"/>
+  <text x="1053" y="30" text-anchor="middle" fill="#4f453b" font-size="12" font-weight="500">Kitap ekle</text>
+  <rect x="1102" y="12" width="84" height="28" rx="7" fill="#8c4a2b"/>
+  <text x="1144" y="30" text-anchor="middle" fill="#fffaf4" font-size="12" font-weight="600">+ Klasör</text>
+
+  <!-- Sol Menü (Sidebar) -->
+  <rect x="0" y="52" width="204" height="656" fill="#f1eadf"/>
+  <line x1="204" y1="52" x2="204" y2="708" stroke="#e4dbcd"/>
+  <text x="18" y="78" fill="#8a7e70" font-size="11" font-weight="600">Kütüphane</text>
+  <rect x="10" y="88" width="184" height="30" rx="7" fill="#e8ddd0"/>
+  <text x="24" y="107" fill="#8c4a2b" font-size="12.5" font-weight="600">Tüm raflar</text>
+  <text x="182" y="107" text-anchor="end" fill="#8a7e70" font-size="11">428</text>
+  <text x="24" y="137" fill="#54493f" font-size="12.5">Okunacaklar</text>
+  <text x="24" y="165" fill="#54493f" font-size="12.5">Okunanlar</text>
+  <text x="24" y="193" fill="#54493f" font-size="12.5">Seçkiler</text>
+
+  <text x="18" y="232" fill="#8a7e70" font-size="11" font-weight="600">Sanal kitaplıklar</text>
+  <text x="24" y="256" fill="#54493f" font-size="12.5">Türk Edebiyatı</text>
+  <text x="24" y="282" fill="#54493f" font-size="12.5">Bilimkurgu Seçkisi</text>
+  <text x="24" y="308" fill="#54493f" font-size="12.5">2026 Okuma Listesi</text>
+
+  <text x="18" y="350" fill="#8a7e70" font-size="11" font-weight="600">Modüller</text>
+  <text x="24" y="376" fill="#54493f" font-size="12.5">Gezgin</text>
+  <text x="24" y="404" fill="#54493f" font-size="12.5">Kitap içi arama</text>
+  <text x="24" y="432" fill="#54493f" font-size="12.5">Okuma hedefi</text>
+  <text x="24" y="460" fill="#54493f" font-size="12.5">İstatistik</text>
+  <text x="24" y="488" fill="#54493f" font-size="12.5">Paylaşım</text>
+  <text x="24" y="516" fill="#54493f" font-size="12.5">Yerel ağ</text>
+  <circle cx="176" cy="512" r="3.5" fill="#1e824c"/>
+
+  <line x1="12" y1="636" x2="192" y2="636" stroke="#e4dbcd"/>
+  <text x="24" y="660" fill="#54493f" font-size="12.5">Eklentiler ve temalar</text>
+  <text x="24" y="688" fill="#54493f" font-size="12.5">Ayarlar</text>
+
+  <!-- Görünüm Araç Çubuğu (Kayan Mercek) -->
+  <rect x="204" y="52" width="676" height="44" fill="#f6f1e8"/>
+  <line x1="204" y1="96" x2="880" y2="96" stroke="#e4dbcd"/>
+  <rect x="220" y="61" width="248" height="26" rx="7" fill="#ece4d7" stroke="#dfd6c7"/>
+  <rect x="223" y="63" width="76" height="22" rx="5" fill="#fcfaf5" stroke="#ded5c7"/>
+  <text x="261" y="78" text-anchor="middle" fill="#221c16" font-size="11.5" font-weight="600">Karışık raf</text>
+  <text x="328" y="78" text-anchor="middle" fill="#776b5e" font-size="11.5">Sırtlar</text>
+  <text x="383" y="78" text-anchor="middle" fill="#776b5e" font-size="11.5">Kapak</text>
+  <text x="438" y="78" text-anchor="middle" fill="#776b5e" font-size="11.5">Tablo</text>
+
+  <rect x="482" y="62" width="84" height="24" rx="6" fill="#efe9de" stroke="#dfd6c7"/>
+  <text x="524" y="78" text-anchor="middle" fill="#4f453b" font-size="11.5">Tüm biçimler</text>
+  <rect x="574" y="62" width="78" height="24" rx="6" fill="#efe9de" stroke="#dfd6c7"/>
+  <text x="613" y="78" text-anchor="middle" fill="#4f453b" font-size="11.5">Tüm türler</text>
+  <rect x="782" y="62" width="76" height="24" rx="6" fill="#e8ddd0" stroke="#c8a895"/>
+  <text x="820" y="78" text-anchor="middle" fill="#8c4a2b" font-size="11.5" font-weight="600">Birleşik</text>
+
+  <!-- 2.5D Kitaplık Rafları (Orta Alan) -->
+  <!-- Raf 1 -->
+  <text x="224" y="122" fill="#8c7f70" font-size="11">Raf 1</text>
+  <text x="860" y="122" text-anchor="end" fill="#8c7f70" font-size="11">14 cilt</text>
+  <!-- Sırtlar -->
+  <g transform="translate(226,136)">
+    <rect x="0" y="10" width="32" height="176" rx="3" fill="#2d4f43"/><rect x="0" y="10" width="32" height="176" rx="3" fill="url(#spineGlow)"/>
+    <text x="16" y="98" text-anchor="middle" fill="#f7f1e6" font-size="11" font-family="Georgia,serif" transform="rotate(90,16,98)">Saatleri Ayarlama Enstitüsü</text>
+
+    <rect x="35" y="18" width="26" height="168" rx="3" fill="#7a3428"/><rect x="35" y="18" width="26" height="168" rx="3" fill="url(#spineGlow)"/>
+    <text x="48" y="102" text-anchor="middle" fill="#fdf6ec" font-size="10.5" font-family="Georgia,serif" transform="rotate(90,48,102)">Kürk Mantolu Madonna</text>
+
+    <rect x="64" y="4" width="44" height="182" rx="3" fill="#2b3d54"/><rect x="64" y="4" width="44" height="182" rx="3" fill="url(#spineGlow)"/>
+    <text x="86" y="95" text-anchor="middle" fill="#f4efe6" font-size="12" font-family="Georgia,serif" transform="rotate(90,86,95)">Tutunamayanlar</text>
+
+    <!-- Yüzü Dönük Kapak (Karışık Raf) -->
+    <g transform="translate(116,12)" filter="url(#cardSh)">
+      <rect x="0" y="0" width="118" height="174" rx="4" fill="#8c4a2b" stroke="#5d2d17" stroke-width="1.5"/>
+      <rect x="10" y="14" width="98" height="2" fill="#e8c391"/>
+      <text x="12" y="34" fill="#f7dec0" font-size="10">Sabahattin Ali</text>
+      <text x="12" y="58" fill="#fffaf3" font-size="15" font-weight="700" font-family="Georgia,serif">İçimizdeki</text>
+      <text x="12" y="78" fill="#fffaf3" font-size="15" font-weight="700" font-family="Georgia,serif">Şeytan</text>
+      <rect x="74" y="148" width="34" height="16" rx="4" fill="#2d4f43"/>
+      <text x="91" y="160" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">EPUB</text>
+    </g>
+
+    <rect x="242" y="14" width="36" height="172" rx="3" fill="#594130"/><rect x="242" y="14" width="36" height="172" rx="3" fill="url(#spineGlow)"/>
+    <text x="260" y="100" text-anchor="middle" fill="#f7f1e6" font-size="11" font-family="Georgia,serif" transform="rotate(90,260,100)">Suç ve Ceza</text>
+
+    <rect x="281" y="22" width="28" height="164" rx="3" fill="#3f5940"/><rect x="281" y="22" width="28" height="164" rx="3" fill="url(#spineGlow)"/>
+    <text x="295" y="104" text-anchor="middle" fill="#f5f3ea" font-size="10.5" font-family="Georgia,serif" transform="rotate(90,295,104)">Simyacı</text>
+
+    <rect x="312" y="6" width="46" height="180" rx="3" fill="#2f2a38"/><rect x="312" y="6" width="46" height="180" rx="3" fill="url(#spineGlow)"/>
+    <text x="335" y="96" text-anchor="middle" fill="#efe9df" font-size="11.5" font-family="Georgia,serif" transform="rotate(90,335,96)">Yüzüklerin Efendisi</text>
+
+    <rect x="361" y="16" width="34" height="170" rx="3" fill="#704a2b"/><rect x="361" y="16" width="34" height="170" rx="3" fill="url(#spineGlow)"/>
+    <text x="378" y="101" text-anchor="middle" fill="#faf3e8" font-size="11" font-family="Georgia,serif" transform="rotate(90,378,101)">Dune</text>
+
+    <rect x="398" y="20" width="30" height="166" rx="3" fill="#475569"/><rect x="398" y="20" width="30" height="166" rx="3" fill="url(#spineGlow)"/>
+    <text x="413" y="103" text-anchor="middle" fill="#f6f3ec" font-size="10.5" font-family="Georgia,serif" transform="rotate(90,413,103)">1984</text>
+
+    <!-- Yatay Yığın -->
+    <g transform="translate(442,120)">
+      <rect x="6" y="0" width="128" height="30" rx="3" fill="#6b3a4a"/>
+      <text x="16" y="19" fill="#fdf5f0" font-size="10.5" font-family="Georgia,serif">Beyaz Kale</text>
+      <text x="124" y="19" text-anchor="end" fill="#e9cfd6" font-size="9">184 s.</text>
+      <rect x="0" y="34" width="140" height="32" rx="3" fill="#2c4a52"/>
+      <text x="12" y="54" fill="#f4f8f9" font-size="10.5" font-family="Georgia,serif">İnce Memed</text>
+      <text x="130" y="54" text-anchor="end" fill="#c7dde2" font-size="9">436 s.</text>
+    </g>
+  </g>
+  <!-- Raf 1 Tahta -->
+  <rect x="218" y="322" width="644" height="14" rx="3" fill="url(#plank)"/>
+
+  <!-- Raf 2 -->
+  <text x="224" y="370" fill="#8c7f70" font-size="11">Raf 2</text>
+  <text x="860" y="370" text-anchor="end" fill="#8c7f70" font-size="11">15 cilt</text>
+  <g transform="translate(226,384)">
+    <rect x="0" y="12" width="38" height="174" rx="3" fill="#3a4c6b"/><rect x="0" y="12" width="38" height="174" rx="3" fill="url(#spineGlow)"/>
+    <text x="19" y="99" text-anchor="middle" fill="#f6f2eb" font-size="11" font-family="Georgia,serif" transform="rotate(90,19,99)">Sefiller</text>
+
+    <rect x="41" y="20" width="28" height="166" rx="3" fill="#804b33"/><rect x="41" y="20" width="28" height="166" rx="3" fill="url(#spineGlow)"/>
+    <text x="55" y="103" text-anchor="middle" fill="#fbf6ef" font-size="10.5" font-family="Georgia,serif" transform="rotate(90,55,103)">Dönüşüm</text>
+
+    <rect x="72" y="8" width="42" height="178" rx="3" fill="#2f4f4f"/><rect x="72" y="8" width="42" height="178" rx="3" fill="url(#spineGlow)"/>
+    <text x="93" y="97" text-anchor="middle" fill="#f3f5f2" font-size="11.5" font-family="Georgia,serif" transform="rotate(90,93,97)">Karamazov Kardeşler</text>
+
+    <rect x="117" y="18" width="32" height="168" rx="3" fill="#634832"/><rect x="117" y="18" width="32" height="168" rx="3" fill="url(#spineGlow)"/>
+    <text x="133" y="102" text-anchor="middle" fill="#f8f2e8" font-size="11" font-family="Georgia,serif" transform="rotate(90,133,102)">Yabancı</text>
+
+    <rect x="152" y="14" width="36" height="172" rx="3" fill="#523a5c"/><rect x="152" y="14" width="36" height="172" rx="3" fill="url(#spineGlow)"/>
+    <text x="170" y="100" text-anchor="middle" fill="#f6f0f8" font-size="11" font-family="Georgia,serif" transform="rotate(90,170,100)">Cesur Yeni Dünya</text>
+
+    <rect x="191" y="24" width="28" height="162" rx="3" fill="#355e3b"/><rect x="191" y="24" width="28" height="162" rx="3" fill="url(#spineGlow)"/>
+    <text x="205" y="105" text-anchor="middle" fill="#f2f7f2" font-size="10.5" font-family="Georgia,serif" transform="rotate(90,205,105)">Şeker Portakalı</text>
+
+    <g transform="translate(230,12)" filter="url(#cardSh)">
+      <rect x="0" y="0" width="118" height="174" rx="4" fill="#2b3d54" stroke="#1b2738" stroke-width="1.5"/>
+      <rect x="10" y="14" width="98" height="2" fill="#d8b989"/>
+      <text x="12" y="34" fill="#c7d5e8" font-size="10">Ahmet Hamdi Tanpınar</text>
+      <text x="12" y="58" fill="#ffffff" font-size="14" font-weight="700" font-family="Georgia,serif">Huzur</text>
+      <rect x="44" y="148" width="30" height="16" rx="4" fill="#2d4f43"/>
+      <text x="59" y="160" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">EPUB</text>
+      <rect x="78" y="148" width="30" height="16" rx="4" fill="#9c2c2c"/>
+      <text x="93" y="160" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">PDF</text>
+    </g>
+
+    <rect x="358" y="14" width="36" height="172" rx="3" fill="#7c4a2d"/><rect x="358" y="14" width="36" height="172" rx="3" fill="url(#spineGlow)"/>
+    <text x="376" y="100" text-anchor="middle" fill="#fdf6ec" font-size="11" font-family="Georgia,serif" transform="rotate(90,376,100)">Çalıkuşu</text>
+
+    <rect x="397" y="10" width="40" height="176" rx="3" fill="#31424a"/><rect x="397" y="10" width="40" height="176" rx="3" fill="url(#spineGlow)"/>
+    <text x="417" y="98" text-anchor="middle" fill="#eef4f6" font-size="11" font-family="Georgia,serif" transform="rotate(90,417,98)">Yüzyıllık Yalnızlık</text>
+
+    <rect x="440" y="18" width="32" height="168" rx="3" fill="#5e3a3a"/><rect x="440" y="18" width="32" height="168" rx="3" fill="url(#spineGlow)"/>
+    <text x="456" y="102" text-anchor="middle" fill="#fbf2f2" font-size="10.5" font-family="Georgia,serif" transform="rotate(90,456,102)">Hayvan Çiftliği</text>
+
+    <rect x="475" y="14" width="36" height="172" rx="3" fill="#2f5241"/><rect x="475" y="14" width="36" height="172" rx="3" fill="url(#spineGlow)"/>
+    <text x="493" y="100" text-anchor="middle" fill="#f3f8f4" font-size="11" font-family="Georgia,serif" transform="rotate(90,493,100)">Sapiens</text>
+
+    <rect x="514" y="20" width="32" height="166" rx="3" fill="#4e443a"/><rect x="514" y="20" width="32" height="166" rx="3" fill="url(#spineGlow)"/>
+    <text x="530" y="103" text-anchor="middle" fill="#f6f1ea" font-size="10.5" font-family="Georgia,serif" transform="rotate(90,530,103)">Fahrenheit 451</text>
+
+    <rect x="549" y="16" width="34" height="170" rx="3" fill="#694228"/><rect x="549" y="16" width="34" height="170" rx="3" fill="url(#spineGlow)"/>
+    <text x="566" y="101" text-anchor="middle" fill="#faf2e8" font-size="11" font-family="Georgia,serif" transform="rotate(90,566,101)">Puslu Kıtalar</text>
+  </g>
+  <rect x="218" y="570" width="644" height="14" rx="3" fill="url(#plank)"/>
+
+  <!-- Sağ İnceleme Paneli (Inspector) -->
+  <rect x="880" y="52" width="320" height="656" fill="#fcfaf5"/>
+  <line x1="880" y1="52" x2="880" y2="708" stroke="#e4dbcd"/>
+  <rect x="880" y="52" width="320" height="328" fill="#f4eee4"/>
+  <line x1="880" y1="380" x2="1200" y2="380" stroke="#e4dbcd"/>
+
+  <!-- Seçili Kitap Kapağı -->
+  <g transform="translate(980,72)" filter="url(#cardSh)">
+    <rect width="120" height="178" rx="6" fill="#2b3d54"/>
+    <rect x="12" y="16" width="96" height="2" fill="#e2c391"/>
+    <text x="14" y="38" fill="#c7d5e8" font-size="10">Ahmet Hamdi Tanpınar</text>
+    <text x="14" y="66" fill="#ffffff" font-size="17" font-weight="700" font-family="Georgia,serif">Huzur</text>
+    <rect x="44" y="152" width="30" height="16" rx="4" fill="#2d4f43"/>
+    <text x="59" y="163" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">EPUB</text>
+    <rect x="78" y="152" width="30" height="16" rx="4" fill="#9c2c2c"/>
+    <text x="93" y="163" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700">PDF</text>
+  </g>
+  <text x="1040" y="274" text-anchor="middle" fill="#221c16" font-size="18" font-weight="600" font-family="Georgia,serif">Huzur</text>
+  <text x="1040" y="294" text-anchor="middle" fill="#8c4a2b" font-size="13" font-weight="500">Ahmet Hamdi Tanpınar</text>
+  <text x="1040" y="314" text-anchor="middle" fill="#7c7063" font-size="11.5">Dergah Yayınları · 1949 · 420 sayfa · 4.62 / 5</text>
+
+  <!-- Eylem Düğmeleri -->
+  <rect x="900" y="332" width="194" height="32" rx="7" fill="#8c4a2b"/>
+  <text x="997" y="352" text-anchor="middle" fill="#fffaf4" font-size="12.5" font-weight="600">Kitabı oku</text>
+  <rect x="1102" y="332" width="32" height="32" rx="7" fill="#fcfaf5" stroke="#ded5c7"/>
+  <text x="1118" y="352" text-anchor="middle" fill="#8c4a2b" font-size="13">♥</text>
+  <rect x="1142" y="332" width="32" height="32" rx="7" fill="#fcfaf5" stroke="#ded5c7"/>
+  <text x="1158" y="352" text-anchor="middle" fill="#1e824c" font-size="13">✓</text>
+
+  <!-- Sekmeler (Kayan Alt Çizgi) -->
+  <text x="902" y="406" fill="#221c16" font-size="12.5" font-weight="600">Açıklama</text>
+  <rect x="900" y="414" width="58" height="2.5" rx="1.5" fill="#8c4a2b"/>
+  <text x="978" y="406" fill="#7c7063" font-size="12.5">Künye</text>
+  <text x="1034" y="406" fill="#7c7063" font-size="12.5">Düzenle</text>
+  <text x="1098" y="406" fill="#7c7063" font-size="12.5">Paylaş</text>
+  <line x1="880" y1="416" x2="1200" y2="416" stroke="#e4dbcd"/>
+
+  <!-- Tür Etiketleri ve Açıklama -->
+  <rect x="900" y="432" width="82" height="22" rx="11" fill="#efe2d4"/>
+  <text x="941" y="447" text-anchor="middle" fill="#8c4a2b" font-size="11" font-weight="500">Türk Klasikleri</text>
+  <rect x="988" y="432" width="54" height="22" rx="11" fill="#efe2d4"/>
+  <text x="1015" y="447" text-anchor="middle" fill="#8c4a2b" font-size="11" font-weight="500">Roman</text>
+  <rect x="1048" y="432" width="64" height="22" rx="11" fill="#efe2d4"/>
+  <text x="1080" y="447" text-anchor="middle" fill="#8c4a2b" font-size="11" font-weight="500">İstanbul</text>
+
+  <text x="900" y="476" fill="#857869" font-size="11">Açıklama</text>
+  <text x="900" y="496" fill="#4f453b" font-size="12">Mümtaz ve Nuran'ın İstanbul Boğazı'nda</text>
+  <text x="900" y="514" fill="#4f453b" font-size="12">geçen hikayesi üzerinden Doğu-Batı sentezi,</text>
+  <text x="900" y="532" fill="#4f453b" font-size="12">musiki, mimari ve bireyin iç dünyası üzerine</text>
+  <text x="900" y="550" fill="#4f453b" font-size="12">kurulu modern Türk edebiyatının başyapıtı.</text>
+
+  <text x="900" y="586" fill="#857869" font-size="11">Kişisel notlar</text>
+  <rect x="900" y="596" width="276" height="84" rx="7" fill="#f6f1e8" stroke="#dfd6c7"/>
+  <text x="912" y="618" fill="#5e5347" font-size="12">Bölüm 3 musiki pasajlarını tekrar oku.</text>
+
+  <!-- Alt Durum Çubuğu -->
+  <rect x="0" y="708" width="1200" height="32" rx="0" fill="#f1eadf"/>
+  <line x1="0" y1="708" x2="1200" y2="708" stroke="#e4dbcd"/>
+  <text x="18" y="728" fill="#6f6457" font-size="11.5">394 kitap · 428 dosya (birleşik)</text>
+  <text x="1182" y="728" text-anchor="end" fill="#1e824c" font-size="11.5">Hazır · Yerel veritabanı</text>
+</svg>

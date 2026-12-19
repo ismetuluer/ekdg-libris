@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;">
+  <defs>
+    <filter id="darkSh" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="740" rx="16" fill="#151311"/>
+  <rect x="0.5" y="0.5" width="1199" height="739" rx="16" fill="none" stroke="#2c2723"/>
+
+  <!-- Üst Başlık -->
+  <rect x="0" y="0" width="1200" height="52" rx="16" fill="#1a1714"/>
+  <line x1="0" y1="52" x2="1200" y2="52" stroke="#2c2723"/>
+  <rect x="18" y="13" width="26" height="26" rx="6" fill="#25211d" stroke="#3a332c"/>
+  <rect x="23" y="18" width="4" height="16" rx="1" fill="#d98c5f"/>
+  <rect x="29" y="16" width="4" height="18" rx="1" fill="#5aa887"/>
+  <rect x="35" y="19" width="4" height="15" rx="1" fill="#6f90c4"/>
+  <text x="53" y="30" fill="#9a8f82" font-size="11" font-weight="700" letter-spacing="1">EKDG</text>
+  <text x="90" y="31" fill="#f3ede4" font-size="17" font-weight="600" font-family="Georgia,serif">Libris</text>
+
+  <rect x="240" y="11" width="420" height="30" rx="8" fill="#221e1a" stroke="#352f29"/>
+  <text x="268" y="30" fill="#9a8f82" font-size="12.5">Kitap, yazar, ISBN veya tür ara</text>
+  <rect x="1084" y="12" width="98" height="28" rx="7" fill="#c9794b"/>
+  <text x="1133" y="30" text-anchor="middle" fill="#140f0b" font-size="12" font-weight="600">+ Klasör ekle</text>
+
+  <!-- Araç Çubuğu -->
+  <rect x="0" y="52" width="1200" height="44" fill="#181512"/>
+  <line x1="0" y1="96" x2="1200" y2="96" stroke="#2c2723"/>
+  <rect x="22" y="61" width="248" height="26" rx="7" fill="#221e1a" stroke="#332d27"/>
+  <text x="58" y="78" text-anchor="middle" fill="#8f8478" font-size="11.5">Karışık raf</text>
+  <text x="122" y="78" text-anchor="middle" fill="#8f8478" font-size="11.5">Sırtlar</text>
+  <rect x="152" y="63" width="58" height="22" rx="5" fill="#322b25" stroke="#473e36"/>
+  <text x="181" y="78" text-anchor="middle" fill="#f5efe6" font-size="11.5" font-weight="600">Kapak</text>
+  <text x="238" y="78" text-anchor="middle" fill="#8f8478" font-size="11.5">Tablo</text>
+
+  <rect x="288" y="62" width="96" height="24" rx="6" fill="#221e1a" stroke="#332d27"/>
+  <text x="336" y="78" text-anchor="middle" fill="#d4cabd" font-size="11.5">Türkçe (312)</text>
+  <rect x="392" y="62" width="108" height="24" rx="6" fill="#221e1a" stroke="#332d27"/>
+  <text x="446" y="78" text-anchor="middle" fill="#d4cabd" font-size="11.5">Klasikler (94)</text>
+
+  <rect x="1080" y="62" width="96" height="24" rx="6" fill="#2d241d" stroke="#c9794b"/>
+  <text x="1128" y="78" text-anchor="middle" fill="#e59c70" font-size="11.5" font-weight="600">Birleşik mod</text>
+
+  <!-- Kapak Duvarı (2 Satır x 6 Kart) -->
+  <g transform="translate(26,118)">
+    <!-- Satır 1 -->
+    <g transform="translate(0,0)">
+      <rect width="166" height="242" rx="7" fill="#2d4f43" filter="url(#darkSh)" stroke="#c9794b" stroke-width="2"/>
+      <rect x="10" y="10" width="38" height="18" rx="4" fill="#1f6e4a"/><text x="29" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">EPUB</text>
+      <rect x="52" y="10" width="30" height="18" rx="4" fill="#a83232"/><text x="67" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">PDF</text>
+      <text x="16" y="96" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Saatleri</text>
+      <text x="16" y="118" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Ayarlama</text>
+      <text x="16" y="140" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Enstitüsü</text>
+      <text x="16" y="218" fill="#b7d9cb" font-size="11">Dergah · 382 s.</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Saatleri Ayarlama...</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Ahmet Hamdi Tanpınar</text>
+    </g>
+
+    <g transform="translate(194,0)">
+      <rect width="166" height="242" rx="7" fill="#7a3428" filter="url(#darkSh)"/>
+      <rect x="10" y="10" width="38" height="18" rx="4" fill="#1f6e4a"/><text x="29" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">EPUB</text>
+      <text x="16" y="104" fill="#fff8f0" font-size="18" font-weight="700" font-family="Georgia,serif">Kürk Mantolu</text>
+      <text x="16" y="128" fill="#fff8f0" font-size="18" font-weight="700" font-family="Georgia,serif">Madonna</text>
+      <text x="16" y="218" fill="#f0c3b8" font-size="11">YKY · 160 s.</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Kürk Mantolu Madonna</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Sabahattin Ali</text>
+    </g>
+
+    <g transform="translate(388,0)">
+      <rect width="166" height="242" rx="7" fill="#2b3d54" filter="url(#darkSh)"/>
+      <rect x="10" y="10" width="38" height="18" rx="4" fill="#1f6e4a"/><text x="29" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">EPUB</text>
+      <rect x="52" y="10" width="44" height="18" rx="4" fill="#8c5a2b"/><text x="74" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">MATBU</text>
+      <text x="16" y="114" fill="#ffffff" font-size="18" font-weight="700" font-family="Georgia,serif">Tutunamayanlar</text>
+      <text x="16" y="218" fill="#b7cae3" font-size="11">İletişim · 724 s.</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Tutunamayanlar</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Oğuz Atay</text>
+    </g>
+
+    <g transform="translate(582,0)">
+      <rect width="166" height="242" rx="7" fill="#5e3a28" filter="url(#darkSh)"/>
+      <rect x="10" y="10" width="30" height="18" rx="4" fill="#a83232"/><text x="25" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">PDF</text>
+      <text x="16" y="112" fill="#fff6ea" font-size="22" font-weight="700" font-family="Georgia,serif">DUNE</text>
+      <text x="16" y="136" fill="#e5c5a3" font-size="11">Çöl Gezegeni</text>
+      <text x="16" y="218" fill="#e5c5a3" font-size="11">İthaki · 712 s.</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Dune</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Frank Herbert</text>
+    </g>
+
+    <g transform="translate(776,0)">
+      <rect width="166" height="242" rx="7" fill="#3a2f4d" filter="url(#darkSh)"/>
+      <rect x="10" y="10" width="38" height="18" rx="4" fill="#1f6e4a"/><text x="29" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">EPUB</text>
+      <text x="16" y="104" fill="#f7f1ff" font-size="18" font-weight="700" font-family="Georgia,serif">Suç ve Ceza</text>
+      <text x="16" y="218" fill="#cfc0e8" font-size="11">İş Kültür · 687 s.</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Suç ve Ceza</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Fyodor Dostoyevski</text>
+    </g>
+
+    <g transform="translate(970,0)">
+      <rect width="166" height="242" rx="7" fill="#2c4a52" filter="url(#darkSh)"/>
+      <rect x="10" y="10" width="38" height="18" rx="4" fill="#1f6e4a"/><text x="29" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">EPUB</text>
+      <rect x="52" y="10" width="30" height="18" rx="4" fill="#a83232"/><text x="67" y="23" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">PDF</text>
+      <text x="16" y="104" fill="#f2fafb" font-size="18" font-weight="700" font-family="Georgia,serif">İnce Memed</text>
+      <text x="16" y="218" fill="#b4d5dd" font-size="11">YKY · 436 s.</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">İnce Memed 1</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Yaşar Kemal</text>
+    </g>
+
+    <!-- Satır 2 -->
+    <g transform="translate(0,302)">
+      <rect width="166" height="242" rx="7" fill="#3f5940" filter="url(#darkSh)"/>
+      <text x="16" y="112" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Yüzüklerin</text>
+      <text x="16" y="134" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Efendisi</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Yüzük Kardeşliği</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">J. R. R. Tolkien</text>
+    </g>
+    <g transform="translate(194,302)">
+      <rect width="166" height="242" rx="7" fill="#475569" filter="url(#darkSh)"/>
+      <text x="16" y="120" fill="#fff" font-size="24" font-weight="700" font-family="Georgia,serif">1984</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">1984</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">George Orwell</text>
+    </g>
+    <g transform="translate(388,302)">
+      <rect width="166" height="242" rx="7" fill="#6b3a4a" filter="url(#darkSh)"/>
+      <text x="16" y="116" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Puslu Kıtalar</text>
+      <text x="16" y="138" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Atlası</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Puslu Kıtalar Atlası</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">İhsan Oktay Anar</text>
+    </g>
+    <g transform="translate(582,302)">
+      <rect width="166" height="242" rx="7" fill="#4d402c" filter="url(#darkSh)"/>
+      <text x="16" y="116" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Simyacı</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Simyacı</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Paulo Coelho</text>
+    </g>
+    <g transform="translate(776,302)">
+      <rect width="166" height="242" rx="7" fill="#2f3f52" filter="url(#darkSh)"/>
+      <text x="16" y="116" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Sapiens</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Sapiens</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Yuval Noah Harari</text>
+    </g>
+    <g transform="translate(970,302)">
+      <rect width="166" height="242" rx="7" fill="#59352f" filter="url(#darkSh)"/>
+      <text x="16" y="116" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Yüzyıllık</text>
+      <text x="16" y="138" fill="#fff" font-size="18" font-weight="700" font-family="Georgia,serif">Yalnızlık</text>
+      <text x="2" y="262" fill="#f3ede4" font-size="12.5" font-weight="600">Yüzyıllık Yalnızlık</text>
+      <text x="2" y="278" fill="#9a8f82" font-size="11">Gabriel García Márquez</text>
+    </g>
+  </g>
+
+  <!-- Alt Durum Çubuğu + Yakınlaştırma Kaydırıcısı -->
+  <rect x="0" y="708" width="1200" height="32" fill="#1a1714"/>
+  <line x1="0" y1="708" x2="1200" y2="708" stroke="#2c2723"/>
+  <text x="18" y="728" fill="#9a8f82" font-size="11.5">394 kitap · 1 seçili</text>
+  <rect x="920" y="722" width="110" height="4" rx="2" fill="#352f29"/>
+  <rect x="920" y="722" width="58" height="4" rx="2" fill="#c9794b"/>
+  <circle cx="978" cy="724" r="6" fill="#e59c70"/>
+  <text x="1182" y="728" text-anchor="end" fill="#4cb77b" font-size="11.5">Hazır</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;">
+  <defs>
+    <filter id="v2Sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1c150e" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="740" rx="16" fill="#f6f1e8"/>
+  <rect x="0.5" y="0.5" width="1199" height="739" rx="16" fill="none" stroke="#ded5c7"/>
+
+  <text x="40" y="54" fill="#221c16" font-size="24" font-weight="600" font-family="Georgia,serif">Gezgin, Kitap İçi Arama ve Yerel Ağ</text>
+  <text x="40" y="76" fill="#7c7063" font-size="13">Yazar ve seri notları, tüm EPUB/PDF içinde tam metin arama ve ev ağı Wi-Fi / OPDS içerik sunucusu</text>
+
+  <!-- Sol Kart: Yazar/Seri Gezgini + Notlar -->
+  <g transform="translate(40,104)" filter="url(#v2Sh)">
+    <rect width="548" height="304" rx="14" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="22" y="34" fill="#221c16" font-size="15" font-weight="600">Yazar, Seri ve Yayınevi Gezgini</text>
+    <rect x="22" y="48" width="68" height="24" rx="6" fill="#8c4a2b"/><text x="56" y="64" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Yazarlar</text>
+    <rect x="96" y="48" width="58" height="24" rx="6" fill="#efe9de"/><text x="125" y="64" text-anchor="middle" fill="#5e5347" font-size="11.5">Seriler</text>
+    <rect x="160" y="48" width="82" height="24" rx="6" fill="#efe9de"/><text x="201" y="64" text-anchor="middle" fill="#5e5347" font-size="11.5">Yayınevleri</text>
+    <rect x="248" y="48" width="56" height="24" rx="6" fill="#efe9de"/><text x="276" y="64" text-anchor="middle" fill="#5e5347" font-size="11.5">Türler</text>
+
+    <!-- Sol Liste -->
+    <rect x="22" y="88" width="210" height="32" rx="7" fill="#efe2d4"/>
+    <text x="34" y="108" fill="#8c4a2b" font-size="12.5" font-weight="600">Ahmet Hamdi Tanpınar</text>
+    <text x="220" y="108" text-anchor="end" fill="#8c4a2b" font-size="11">12</text>
+    <text x="34" y="140" fill="#4f453b" font-size="12.5">Sabahattin Ali</text><text x="220" y="140" text-anchor="end" fill="#857869" font-size="11">10</text>
+    <text x="34" y="170" fill="#4f453b" font-size="12.5">Oğuz Atay</text><text x="220" y="170" text-anchor="end" fill="#857869" font-size="11">6</text>
+    <text x="34" y="200" fill="#4f453b" font-size="12.5">Yaşar Kemal</text><text x="220" y="200" text-anchor="end" fill="#857869" font-size="11">8</text>
+    <text x="34" y="230" fill="#4f453b" font-size="12.5">J. R. R. Tolkien</text><text x="220" y="230" text-anchor="end" fill="#857869" font-size="11">8</text>
+
+    <!-- Sağ Varlık Notu -->
+    <rect x="250" y="88" width="276" height="196" rx="10" fill="#f6f1e8" stroke="#e4dbcd"/>
+    <text x="266" y="114" fill="#221c16" font-size="13.5" font-weight="600" font-family="Georgia,serif">Ahmet Hamdi Tanpınar</text>
+    <text x="266" y="136" fill="#857869" font-size="11">Yazar notu</text>
+    <text x="266" y="158" fill="#4f453b" font-size="12">Kronolojik okuma sırası:</text>
+    <text x="266" y="176" fill="#4f453b" font-size="12">1. Mahur Beste · 2. Sahnenin Dışındakiler</text>
+    <text x="266" y="194" fill="#4f453b" font-size="12">3. Huzur · 4. Saatleri Ayarlama Enstitüsü</text>
+    <rect x="266" y="242" width="124" height="28" rx="6" fill="#8c4a2b"/>
+    <text x="328" y="260" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="600">Kitaplıkta göster →</text>
+  </g>
+
+  <!-- Sağ Kart: Yerel Wi-Fi & OPDS Sunucusu -->
+  <g transform="translate(612,104)" filter="url(#v2Sh)">
+    <rect width="548" height="304" rx="14" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="22" y="34" fill="#221c16" font-size="15" font-weight="600">Yerel Ağ Web Kataloğu ve OPDS Sunucusu</text>
+    <rect x="444" y="18" width="82" height="24" rx="12" fill="#e6f5ec" stroke="#89c9a2"/>
+    <circle cx="458" cy="30" r="4" fill="#1e824c"/>
+    <text x="470" y="34" fill="#1e824c" font-size="11.5" font-weight="600">Çalışıyor</text>
+
+    <rect x="22" y="56" width="504" height="62" rx="10" fill="#f4eee4" stroke="#e2d8c9"/>
+    <text x="38" y="78" fill="#7c7063" font-size="11">Web Katalog Adresi (Telefon / Tablet / Kobo Tarayıcı)</text>
+    <text x="38" y="102" fill="#8c4a2b" font-size="15" font-weight="600" font-family="Consolas,monospace">http://192.168.1.24:8787/</text>
+
+    <rect x="22" y="132" width="504" height="62" rx="10" fill="#f4eee4" stroke="#e2d8c9"/>
+    <text x="38" y="154" fill="#7c7063" font-size="11">OPDS 1.2 Akış Adresi (KOReader, Moon+ Reader, PocketBook)</text>
+    <text x="38" y="178" fill="#2d4f43" font-size="15" font-weight="600" font-family="Consolas,monospace">http://192.168.1.24:8787/opds</text>
+
+    <rect x="22" y="212" width="160" height="34" rx="7" fill="#efe9de" stroke="#ddd3c3"/>
+    <text x="36" y="233" fill="#4f453b" font-size="12">Port: 8787</text>
+    <rect x="194" y="212" width="188" height="34" rx="7" fill="#efe9de" stroke="#ddd3c3"/>
+    <text x="208" y="233" fill="#4f453b" font-size="12">Erişim PIN: •••• (Aktif)</text>
+    <rect x="396" y="212" width="130" height="34" rx="7" fill="#a83232"/>
+    <text x="461" y="233" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">Sunucuyu durdur</text>
+  </g>
+
+  <!-- Alt Kart: Kitap İçi Tam Metin Arama -->
+  <g transform="translate(40,428)" filter="url(#v2Sh)">
+    <rect width="1120" height="276" rx="14" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="24" y="34" fill="#221c16" font-size="15" font-weight="600">Kitap İçi Tam Metin Arama (EPUB + PDF)</text>
+    <rect x="24" y="48" width="944" height="34" rx="8" fill="#f6f1e8" stroke="#8c4a2b"/>
+    <text x="40" y="70" fill="#221c16" font-size="13">Boğaziçi</text>
+    <rect x="980" y="48" width="116" height="34" rx="8" fill="#8c4a2b"/>
+    <text x="1038" y="70" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="600">Metinlerde ara</text>
+
+    <!-- Sonuç 1 -->
+    <rect x="24" y="98" width="1072" height="74" rx="10" fill="#f8f4ec" stroke="#e4dbcd"/>
+    <text x="40" y="122" fill="#221c16" font-size="13.5" font-weight="600">Huzur — Ahmet Hamdi Tanpınar</text>
+    <rect x="974" y="108" width="106" height="24" rx="6" fill="#efe2d4"/>
+    <text x="1027" y="124" text-anchor="middle" fill="#8c4a2b" font-size="11" font-weight="600">Bölüm 3'ü aç</text>
+    <text x="40" y="150" fill="#5e5347" font-size="12.5">…akşam güneşinin sulara vurduğu saatte </text>
+    <rect x="282" y="136" width="56" height="18" rx="3" fill="#efe2d4"/>
+    <text x="286" y="150" fill="#8c4a2b" font-size="12.5" font-weight="700">Boğaziçi</text>
+    <text x="342" y="150" fill="#5e5347" font-size="12.5"> kıyılarında eski bir musiki parçası yankılanıyordu…</text>
+
+    <!-- Sonuç 2 -->
+    <rect x="24" y="184" width="1072" height="74" rx="10" fill="#f8f4ec" stroke="#e4dbcd"/>
+    <text x="40" y="208" fill="#221c16" font-size="13.5" font-weight="600">Beş Şehir — Ahmet Hamdi Tanpınar</text>
+    <rect x="974" y="194" width="106" height="24" rx="6" fill="#e6efe9"/>
+    <text x="1027" y="210" text-anchor="middle" fill="#2d4f43" font-size="11" font-weight="600">Sayfa 114 · PDF</text>
+    <text x="40" y="236" fill="#5e5347" font-size="12.5">…İstanbul'un ruhunu anlamak için </text>
+    <rect x="240" y="222" width="56" height="18" rx="3" fill="#efe2d4"/>
+    <text x="244" y="236" fill="#8c4a2b" font-size="12.5" font-weight="700">Boğaziçi</text>
+    <text x="300" y="236" fill="#5e5347" font-size="12.5"> yalılarının ve mevsimlerin ritmini dinlemek gerekir…</text>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;">
+  <!-- Sepya Okuma Teması -->
+  <rect width="1200" height="740" rx="16" fill="#f4ecd8"/>
+  <rect x="0.5" y="0.5" width="1199" height="739" rx="16" fill="none" stroke="#dfd3b8"/>
+
+  <!-- Okuyucu Üst Çubuğu -->
+  <rect x="0" y="0" width="1200" height="52" rx="16" fill="#ede3ca"/>
+  <line x1="0" y1="52" x2="1200" y2="52" stroke="#dcd0b3"/>
+  <rect x="18" y="12" width="114" height="28" rx="7" fill="#f4ecd8" stroke="#d4c6a5"/>
+  <text x="75" y="30" text-anchor="middle" fill="#423627" font-size="12" font-weight="600">İçindekiler</text>
+
+  <text x="600" y="24" text-anchor="middle" fill="#2c2216" font-size="14" font-weight="600" font-family="Georgia,serif">Saatleri Ayarlama Enstitüsü</text>
+  <text x="600" y="41" text-anchor="middle" fill="#776852" font-size="11">Ahmet Hamdi Tanpınar · Bölüm 4 / 16</text>
+
+  <!-- Tema ve Yazı Boyutu Kontrolleri -->
+  <circle cx="944" cy="26" r="10" fill="#ffffff" stroke="#c8ba9b"/>
+  <circle cx="972" cy="26" r="10" fill="#f4ecd8" stroke="#8c4a2b" stroke-width="2.2"/>
+  <circle cx="1000" cy="26" r="10" fill="#1e1b18" stroke="#6c604f"/>
+  <rect x="1024" y="13" width="74" height="26" rx="6" fill="#f4ecd8" stroke="#d4c6a5"/>
+  <text x="1061" y="30" text-anchor="middle" fill="#423627" font-size="12">A-  18  A+</text>
+  <rect x="1112" y="13" width="68" height="26" rx="6" fill="#8c4a2b"/>
+  <text x="1146" y="30" text-anchor="middle" fill="#fffaf0" font-size="12" font-weight="600">Kapat</text>
+
+  <!-- Sol İçindekiler Paneli -->
+  <rect x="0" y="52" width="268" height="640" fill="#efe6d0"/>
+  <line x1="268" y1="52" x2="268" y2="692" stroke="#dcd0b3"/>
+  <text x="20" y="82" fill="#776852" font-size="11.5" font-weight="600">BÖLÜMLER</text>
+  <text x="20" y="114" fill="#5e503d" font-size="12.5">1. Büyük Ümitler</text>
+  <text x="20" y="144" fill="#5e503d" font-size="12.5">2. Küçük Hakikatler</text>
+  <text x="20" y="174" fill="#5e503d" font-size="12.5">3. Sabaha Doğru</text>
+  <rect x="12" y="188" width="244" height="32" rx="7" fill="#e2d4b5"/>
+  <text x="22" y="208" fill="#8c4a2b" font-size="12.5" font-weight="600">4. Her Mevsimin Bir Sonu Vardır</text>
+  <text x="20" y="242" fill="#5e503d" font-size="12.5">5. Halit Ayarcı ile Tanışma</text>
+  <text x="20" y="272" fill="#5e503d" font-size="12.5">6. Enstitünün Kuruluşu</text>
+  <text x="20" y="302" fill="#5e503d" font-size="12.5">7. Saatlerin Dili</text>
+  <text x="20" y="332" fill="#5e503d" font-size="12.5">8. Yeni Bina</text>
+
+  <!-- Okuma Metni (Ortalı Editoryal Sütun) -->
+  <g transform="translate(364,104)" font-family="Georgia,'Times New Roman',serif">
+    <text x="0" y="26" fill="#2c2216" font-size="24" font-weight="700">Bölüm IV — Zaman ve İnsan</text>
+    <line x1="0" y1="42" x2="120" y2="42" stroke="#c8b38c" stroke-width="2"/>
+
+    <text x="0" y="86" fill="#352a1d" font-size="18">Zamanın kendisi sessiz bir nehir gibi akarken, insanın ona</text>
+    <text x="0" y="118" fill="#352a1d" font-size="18">verdiği ölçü aslında kendi iç ritminin aynasıdır. Bir saatin</text>
+    <text x="0" y="150" fill="#352a1d" font-size="18">tik takları yalnızca dakikaları değil, hatıraların ve bekleyişlerin</text>
+    <text x="0" y="182" fill="#352a1d" font-size="18">ağırlığını da taşır.</text>
+
+    <text x="0" y="236" fill="#352a1d" font-size="18">Eski mahallelerin dar sokaklarında yankılanan çan sesleri ile</text>
+    <text x="0" y="268" fill="#352a1d" font-size="18">modern şehrin düzenli saat kuleleri arasında kurulan köprü,</text>
+    <text x="0" y="300" fill="#352a1d" font-size="18">yalnızca bir takvim değişikliği değil; bir düşünme biçiminin</text>
+    <text x="0" y="332" fill="#352a1d" font-size="18">sessiz dönüşümüdür.</text>
+
+    <text x="0" y="386" fill="#352a1d" font-size="18">Bu sayfada kaldığın yer otomatik olarak veritabanına kaydedilir;</text>
+    <text x="0" y="418" fill="#352a1d" font-size="18">uygulamayı yeniden açtığında veya kitap içi arama sonucuna</text>
+    <text x="0" y="450" fill="#352a1d" font-size="18">tıkladığında doğrudan bu bölümden okumaya devam edersin.</text>
+  </g>
+
+  <!-- Alt Bölüm Geçiş Çubuğu -->
+  <rect x="0" y="692" width="1200" height="48" fill="#ede3ca"/>
+  <line x1="0" y1="692" x2="1200" y2="692" stroke="#dcd0b3"/>
+  <rect x="286" y="702" width="118" height="28" rx="7" fill="#f4ecd8" stroke="#d4c6a5"/>
+  <text x="345" y="720" text-anchor="middle" fill="#423627" font-size="12">← Önceki bölüm</text>
+  <rect x="440" y="713" width="520" height="6" rx="3" fill="#dcd0b3"/>
+  <rect x="440" y="713" width="140" height="6" rx="3" fill="#8c4a2b"/>
+  <text x="980" y="720" fill="#6f604b" font-size="11.5">%25 · Konum kaydedildi</text>
+  <rect x="1062" y="702" width="118" height="28" rx="7" fill="#8c4a2b"/>
+  <text x="1121" y="720" text-anchor="middle" fill="#fffaf0" font-size="12" font-weight="600">Sonraki bölüm →</text>
+</svg>

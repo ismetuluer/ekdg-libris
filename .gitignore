@@ -1,0 +1,47 @@
+# Bağımlılıklar
+node_modules/
+
+# Rust build çıktıları ve yerel dağıtım paketleri
+src-tauri/target/
+release/
+release-portable/
+EKDG-Libris-*.exe
+EKDG-Libris-*.zip
+*.sha256
+SHA256SUMS.txt
+
+# Frontend build
+dist/
+dist-ssr/
+*.local
+
+# Loglar
+logs/
+*.log
+*.log.*
+
+# Veri ve veritabanı
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Yerel çalışma belgeleri ve büyük referans notları
+documents/
+SPEC.md
+
+# IDE / Araç
+.claude/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Ortam değişkenleri
+.env
+.env.*

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;">
+  <defs>
+    <filter id="stSh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1c150e" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="740" rx="16" fill="#f6f1e8"/>
+  <rect x="0.5" y="0.5" width="1199" height="739" rx="16" fill="none" stroke="#ded5c7"/>
+
+  <text x="40" y="54" fill="#221c16" font-size="24" font-weight="600" font-family="Georgia,serif">Okuma Atlası</text>
+  <text x="40" y="76" fill="#7c7063" font-size="13">Koleksiyon dağılımı, sayfa hacmi, puan histogramı ve 2026 okuma hedefi</text>
+
+  <!-- 4 KPI Kartı -->
+  <g transform="translate(40,98)" filter="url(#stSh)">
+    <rect width="266" height="106" rx="12" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="20" y="30" fill="#857869" font-size="12">Toplam kitap</text>
+    <text x="20" y="68" fill="#221c16" font-size="32" font-weight="700" font-family="Georgia,serif">428</text>
+    <text x="20" y="90" fill="#1e824c" font-size="11.5">394 tekil eser · %96 kapaklı</text>
+
+    <rect x="284" width="266" height="106" rx="12" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="304" y="30" fill="#857869" font-size="12">Okunan kitap</text>
+    <text x="304" y="68" fill="#8c4a2b" font-size="32" font-weight="700" font-family="Georgia,serif">142</text>
+    <text x="304" y="90" fill="#7c7063" font-size="11.5">48.620 sayfa tamamlandı</text>
+
+    <rect x="568" width="266" height="106" rx="12" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="588" y="30" fill="#857869" font-size="12">Ortalama puan</text>
+    <text x="588" y="68" fill="#2d4f43" font-size="32" font-weight="700" font-family="Georgia,serif">4.28</text>
+    <text x="588" y="90" fill="#7c7063" font-size="11.5">5 üzerinden topluluk ortalaması</text>
+
+    <rect x="852" width="268" height="106" rx="12" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="872" y="30" fill="#857869" font-size="12">2026 Okuma Hedefi</text>
+    <text x="872" y="68" fill="#2b3d54" font-size="32" font-weight="700" font-family="Georgia,serif">34 / 40</text>
+    <rect x="872" y="80" width="228" height="8" rx="4" fill="#ece4d7"/>
+    <rect x="872" y="80" width="194" height="8" rx="4" fill="#8c4a2b"/>
+  </g>
+
+  <!-- Sol Grafik: Tür Dağılımı & Yıllara Göre Yayınlar -->
+  <g transform="translate(40,224)" filter="url(#stSh)">
+    <rect width="710" height="246" rx="14" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="24" y="34" fill="#221c16" font-size="15" font-weight="600">Yıllara göre yayın yoğunluğu</text>
+    <text x="24" y="52" fill="#857869" font-size="11.5">Koleksiyondaki eserlerin yayın dönemlerine göre dağılımı</text>
+
+    <g transform="translate(36,196)">
+      <rect x="0" y="-44" width="42" height="44" rx="5" fill="#d7bfa8"/><text x="21" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">1950</text>
+      <rect x="64" y="-62" width="42" height="62" rx="5" fill="#c9a585"/><text x="85" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">1970</text>
+      <rect x="128" y="-86" width="42" height="86" rx="5" fill="#b98a64"/><text x="149" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">1990</text>
+      <rect x="192" y="-110" width="42" height="110" rx="5" fill="#a87049"/><text x="213" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">2000</text>
+      <rect x="256" y="-128" width="42" height="128" rx="5" fill="#8c4a2b"/><text x="277" y="18" text-anchor="middle" fill="#221c16" font-size="10.5" font-weight="600">2010</text>
+      <rect x="320" y="-118" width="42" height="118" rx="5" fill="#2d4f43"/><text x="341" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">2015</text>
+      <rect x="384" y="-102" width="42" height="102" rx="5" fill="#3a6657"/><text x="405" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">2020</text>
+      <rect x="448" y="-92" width="42" height="92" rx="5" fill="#2b3d54"/><text x="469" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">2022</text>
+      <rect x="512" y="-76" width="42" height="76" rx="5" fill="#465f7e"/><text x="533" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">2024</text>
+      <rect x="576" y="-58" width="42" height="58" rx="5" fill="#6b83a1"/><text x="597" y="18" text-anchor="middle" fill="#7c7063" font-size="10.5">2026</text>
+    </g>
+  </g>
+
+  <!-- Sağ Halka: Biçim Dağılımı -->
+  <g transform="translate(770,224)" filter="url(#stSh)">
+    <rect width="390" height="246" rx="14" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="24" y="34" fill="#221c16" font-size="15" font-weight="600">Biçim dağılımı</text>
+    <circle cx="110" cy="142" r="64" fill="none" stroke="#2d4f43" stroke-width="22" stroke-dasharray="260 402"/>
+    <circle cx="110" cy="142" r="64" fill="none" stroke="#8c4a2b" stroke-width="22" stroke-dasharray="102 402" stroke-dashoffset="-260"/>
+    <circle cx="110" cy="142" r="64" fill="none" stroke="#2b3d54" stroke-width="22" stroke-dasharray="40 402" stroke-dashoffset="-362"/>
+    <text x="110" y="140" text-anchor="middle" fill="#221c16" font-size="22" font-weight="700">428</text>
+    <text x="110" y="158" text-anchor="middle" fill="#857869" font-size="11">dosya</text>
+
+    <circle cx="220" cy="112" r="5" fill="#2d4f43"/><text x="234" y="116" fill="#221c16" font-size="12.5">EPUB — 276 (%64)</text>
+    <circle cx="220" cy="144" r="5" fill="#8c4a2b"/><text x="234" y="148" fill="#221c16" font-size="12.5">PDF — 108 (%25)</text>
+    <circle cx="220" cy="176" r="5" fill="#2b3d54"/><text x="234" y="180" fill="#221c16" font-size="12.5">Matbu — 44 (%11)</text>
+  </g>
+
+  <!-- Alt Kart: En Çok Okunan Türler ve En Yüksek Puanlılar -->
+  <g transform="translate(40,490)" filter="url(#stSh)">
+    <rect width="548" height="214" rx="14" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="24" y="34" fill="#221c16" font-size="15" font-weight="600">Başlıca türler</text>
+    <text x="24" y="68" fill="#4f453b" font-size="12.5">Roman</text><rect x="130" y="56" width="350" height="12" rx="6" fill="#8c4a2b"/><text x="524" y="67" text-anchor="end" fill="#221c16" font-size="12" font-weight="600">148</text>
+    <text x="24" y="102" fill="#4f453b" font-size="12.5">Tarih</text><rect x="130" y="90" width="234" height="12" rx="6" fill="#2d4f43"/><text x="524" y="101" text-anchor="end" fill="#221c16" font-size="12" font-weight="600">86</text>
+    <text x="24" y="136" fill="#4f453b" font-size="12.5">Bilimkurgu</text><rect x="130" y="124" width="186" height="12" rx="6" fill="#2b3d54"/><text x="524" y="135" text-anchor="end" fill="#221c16" font-size="12" font-weight="600">64</text>
+    <text x="24" y="170" fill="#4f453b" font-size="12.5">Felsefe</text><rect x="130" y="158" width="142" height="12" rx="6" fill="#6b3a4a"/><text x="524" y="169" text-anchor="end" fill="#221c16" font-size="12" font-weight="600">49</text>
+
+    <rect x="572" width="548" height="214" rx="14" fill="#fcfaf5" stroke="#e4dbcd"/>
+    <text x="596" y="34" fill="#221c16" font-size="15" font-weight="600">Öne çıkan yazarlar</text>
+    <text x="596" y="68" fill="#4f453b" font-size="12.5">Ahmet Hamdi Tanpınar</text><text x="1096" y="68" text-anchor="end" fill="#8c4a2b" font-size="12" font-weight="600">12 kitap</text>
+    <text x="596" y="102" fill="#4f453b" font-size="12.5">Sabahattin Ali</text><text x="1096" y="102" text-anchor="end" fill="#8c4a2b" font-size="12" font-weight="600">10 kitap</text>
+    <text x="596" y="136" fill="#4f453b" font-size="12.5">Fyodor Dostoyevski</text><text x="1096" y="136" text-anchor="end" fill="#8c4a2b" font-size="12" font-weight="600">9 kitap</text>
+    <text x="596" y="170" fill="#4f453b" font-size="12.5">J. R. R. Tolkien</text><text x="1096" y="170" text-anchor="end" fill="#8c4a2b" font-size="12" font-weight="600">8 kitap</text>
+  </g>
+</svg>
