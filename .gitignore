@@ -21,7 +21,7 @@ logs/
 *.log.*
 
 # Veri ve veritabanı
-data/
+/data/
 *.db
 *.db-shm
 *.db-wal
